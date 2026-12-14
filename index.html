@@ -1,0 +1,692 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>VIPortal 2.0 — Roblox VIP Launcher</title>
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#080d19;
+  --panel:rgba(18,27,46,.88);
+  --panel2:#0d1729;
+  --border:#263653;
+  --text:#edf3ff;
+  --muted:#8495b2;
+  --blue:#5792ff;
+  --purple:#9870ff;
+  --green:#35dfa5;
+  --red:#ff657d;
+  --gold:#ffc96b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--text);
+  background:
+    radial-gradient(ellipse at 15% 0%,#243d70 0,transparent 38%),
+    radial-gradient(ellipse at 100% 45%,#251c53 0,transparent 35%),
+    var(--bg);
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer;color:inherit}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--blue);outline-offset:3px
+}
+.app{width:min(760px,100%);margin:auto;padding:22px 15px 45px}
+header{text-align:center;padding:25px 0 23px}
+.logo{
+  width:70px;height:70px;margin:auto;border-radius:23px;
+  display:grid;place-items:center;font-size:34px;
+  background:linear-gradient(135deg,#438dff,#8955ed);
+  box-shadow:0 10px 45px #477fff55;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-5px)}}
+h1{font-size:34px;letter-spacing:-1.5px;margin:13px 0 4px}
+h1 span{background:linear-gradient(90deg,#72b0ff,#b18aff);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{font-size:12px;color:var(--muted)}
+.version{
+  display:inline-block;margin-top:10px;padding:5px 10px;
+  border:1px solid #4778cb66;border-radius:30px;
+  color:#9fc2ff;background:#397cff18;font-size:10px;
+  letter-spacing:1px;font-weight:800
+}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:9px;margin:8px 0 17px
+}
+.stat{
+  padding:13px 8px;text-align:center;
+  background:#111b2eaa;border:1px solid var(--border);
+  border-radius:14px;backdrop-filter:blur(12px)
+}
+.stat strong{display:block;font-size:22px;color:#a9caff}
+.stat span{font-size:10px;color:var(--muted)}
+.tabs{
+  display:flex;gap:7px;padding:6px;margin-bottom:15px;
+  border:1px solid var(--border);border-radius:14px;
+  background:#0c1424
+}
+.tabs button{
+  flex:1;border:0;border-radius:10px;padding:12px 5px;
+  background:transparent;color:var(--muted);
+  font-size:12px;font-weight:750
+}
+.tabs button.active{
+  color:white;background:linear-gradient(100deg,#3479ed,#7655df);
+  box-shadow:0 5px 18px #397cff33
+}
+.view{display:none}
+.view.active{display:block}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:19px;padding:18px;margin-bottom:14px;
+  box-shadow:0 12px 35px #0002;backdrop-filter:blur(15px)
+}
+.panel-title{
+  display:flex;align-items:center;gap:9px;
+  font-size:14px;font-weight:800;margin-bottom:15px
+}
+.panel-title .symbol{
+  width:32px;height:32px;border-radius:10px;
+  display:grid;place-items:center;background:#397cff22
+}
+.label{
+  display:block;font-size:11px;font-weight:800;
+  letter-spacing:.7px;color:#a9bbd8;margin-bottom:9px
+}
+textarea,input{
+  width:100%;background:#080f1d;border:1px solid var(--border);
+  border-radius:12px;padding:13px;color:var(--text);
+  outline:none;transition:border .2s
+}
+textarea{min-height:112px;resize:vertical;font-size:13px;line-height:1.6}
+input{font-size:13px}
+textarea:focus,input:focus{border-color:var(--blue)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{
+  border:1px solid var(--border);border-radius:11px;
+  padding:11px 13px;background:#1a2942;
+  font-size:12px;font-weight:750;transition:.2s
+}
+.btn:active{transform:scale(.97)}
+.btn.primary{
+  border:0;background:linear-gradient(105deg,#397fff,#7655e9);
+  box-shadow:0 5px 17px #397cff30
+}
+.btn.green{background:#123b32;border-color:#236b58;color:#6ce7bd}
+.btn.red{color:#ff8193}
+.btn.gold{color:#ffd17e}
+.actions .btn{flex:1;min-width:100px}
+.status{
+  margin-top:12px;padding:12px;border-radius:11px;
+  background:#0a1423;color:var(--muted);
+  font-size:12px;line-height:1.5
+}
+.status.good{color:var(--green);background:#103329}
+.status.error{color:var(--red);background:#351b29}
+.status.warn{color:var(--gold);background:#302719}
+.output{
+  overflow-wrap:anywhere;word-break:break-word;
+  padding:14px;background:#080f1d;border:1px solid var(--border);
+  border-radius:12px;color:#9dc0ff;font-size:12px;line-height:1.7;
+  min-height:48px
+}
+.info{
+  padding:12px;margin-top:13px;border-radius:11px;
+  background:#17243a;color:#9aabc6;font-size:11px;line-height:1.6
+}
+.info b{color:#c3d8ff}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:12px
+}
+.section-head h2{font-size:14px;margin:0}
+.count{
+  font-size:10px;color:#a9caff;background:#23385b;
+  padding:5px 9px;border-radius:20px
+}
+.toolbar{display:flex;gap:8px;margin:12px 0}
+.toolbar input{flex:1;min-width:0}
+.toolbar select{
+  max-width:125px;background:#0a1423;color:var(--text);
+  border:1px solid var(--border);border-radius:11px;padding:0 8px;
+  font-size:11px
+}
+.server{
+  padding:14px;background:#0b1525;border:1px solid var(--border);
+  border-radius:14px;margin-top:10px;transition:.2s
+}
+.server:active{transform:scale(.99)}
+.server-head{display:flex;justify-content:space-between;gap:10px}
+.server-name{font-size:13px;font-weight:800;overflow-wrap:anywhere}
+.server-badge{
+  flex-shrink:0;font-size:9px;padding:4px 7px;
+  border-radius:20px;background:#173b34;color:#65e5b9;
+  height:max-content
+}
+.server-meta{font-size:10px;color:var(--muted);margin-top:7px}
+.server-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.server-actions button{font-size:10px;padding:8px 10px}
+.favorite{color:#ffd16d}
+.empty{text-align:center;padding:30px 10px;color:var(--muted);font-size:12px}
+.empty div{font-size:30px;margin-bottom:10px}
+.history-item{
+  display:flex;justify-content:space-between;gap:10px;
+  padding:11px 0;border-bottom:1px solid #26334b;
+  font-size:11px
+}
+.history-item:last-child{border:0}
+.history-item span{color:var(--muted)}
+.footer{text-align:center;color:#61718d;font-size:10px;line-height:1.8;margin-top:25px}
+.toast{
+  position:fixed;left:50%;bottom:22px;z-index:20;
+  transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#1b2b45;border:1px solid #405d88;
+  padding:12px 18px;border-radius:30px;font-size:12px;
+  box-shadow:0 8px 30px #0007;transition:.25s;
+  width:max-content;max-width:90%
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+@media(max-width:420px){
+  .app{padding:14px 12px 35px}
+  h1{font-size:30px}
+  .panel{padding:15px}
+  .btn{padding:10px 9px}
+  .toolbar select{max-width:105px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">🚀</div>
+  <h1>VI<span>Portal</span></h1>
+  <div class="subtitle">Your Roblox VIP Server Gateway</div>
+  <div class="version">VERSION 2.0 · VNG READY</div>
+</header>
+
+<div class="stats">
+  <div class="stat"><strong id="totalSaved">0</strong><span>SERVER ĐÃ LƯU</span></div>
+  <div class="stat"><strong id="totalOpened">0</strong><span>LƯỢT MỞ</span></div>
+  <div class="stat"><strong id="totalFav">0</strong><span>YÊU THÍCH</span></div>
+</div>
+
+<nav class="tabs">
+  <button class="active" data-tab="home">⚡ Mở server</button>
+  <button data-tab="saved">📁 Kho SVV</button>
+  <button data-tab="history">🕘 Lịch sử</button>
+</nav>
+
+<!-- HOME -->
+<section class="view active" id="home">
+  <div class="panel">
+    <div class="panel-title"><span class="symbol">🔗</span> Kết nối server VIP</div>
+    <label class="label" for="link">DÁN LINK SERVER ROBLOX</label>
+    <textarea id="link" placeholder="Dán link SVV của bạn bè vào đây..."></textarea>
+
+    <div class="actions">
+      <button class="btn" id="paste">📋 Dán</button>
+      <button class="btn" id="clear">✕ Xóa</button>
+      <button class="btn primary" id="check">⚡ Kiểm tra</button>
+    </div>
+    <div id="status" class="status">Chờ link SVV của ông...</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title"><span class="symbol">🎯</span> Deep Link</div>
+    <label class="label">LINK DÙNG ĐỂ MỞ ROBLOX VNG</label>
+    <div class="output" id="output">Chưa có dữ liệu</div>
+
+    <div class="actions">
+      <button class="btn" id="copy" disabled>📋 Copy</button>
+      <button class="btn primary" id="open" disabled>🚀 VÀO SERVER</button>
+    </div>
+
+    <div class="info">
+      <b>✓ Giữ nguyên Share Code</b><br>
+      VIPortal chuyển link sang Deep Link Roblox, không tự thay đổi mã server.
+      Nếu Roblox VNG xử lý đúng Share Code, ông sẽ được đưa đến SVV tương ứng.
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title"><span class="symbol">💾</span> Lưu nhanh</div>
+    <label class="label" for="serverName">ĐẶT TÊN SERVER</label>
+    <input id="serverName" placeholder="Ví dụ: SVV của Nam, SVV nhóm bạn...">
+    <div class="actions">
+      <button class="btn primary" id="save" disabled>＋ Lưu server này</button>
+    </div>
+  </div>
+</section>
+
+<!-- SAVED -->
+<section class="view" id="saved">
+  <div class="panel">
+    <div class="section-head">
+      <h2>📁 Kho server của ông</h2>
+      <span class="count" id="savedCount">0 SERVER</span>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" placeholder="🔎 Tìm theo tên hoặc code...">
+      <select id="sort">
+        <option value="new">Mới nhất</option>
+        <option value="old">Cũ nhất</option>
+        <option value="name">Tên A-Z</option>
+        <option value="fav">Yêu thích</option>
+      </select>
+    </div>
+
+    <div id="serverList"></div>
+
+    <hr>
+    <div class="panel-title"><span class="symbol">🛡️</span> Sao lưu dữ liệu</div>
+    <div class="actions">
+      <button class="btn green" id="export">⬇ Xuất bản sao</button>
+      <button class="btn" id="importBtn">⬆ Nhập bản sao</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+    <div class="info">Dữ liệu được lưu trên trình duyệt của thiết bị này. Hãy xuất bản sao nếu muốn chuyển sang điện thoại khác hoặc tránh mất dữ liệu khi xóa dữ liệu trình duyệt.</div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="view" id="history">
+  <div class="panel">
+    <div class="section-head">
+      <h2>🕘 Server vừa mở</h2>
+      <button class="btn red" id="clearHistory">Xóa lịch sử</button>
+    </div>
+    <div id="historyList"></div>
+  </div>
+</section>
+
+<div class="footer">
+  VIPortal 2.0 · Community project<br>
+  Không liên kết chính thức với Roblox.<br>
+  Không yêu cầu tài khoản hoặc mật khẩu Roblox.
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const KEY = 'viportal_servers_v2';
+const HISTORY_KEY = 'viportal_history_v2';
+const STATS_KEY = 'viportal_stats_v2';
+
+let current = null;
+let servers = [];
+let history = [];
+let stats = {opened:0};
+
+function toast(message){
+  const el=$('toast');
+  el.textContent=message;
+  el.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>el.classList.remove('show'),2300);
+}
+
+function setStatus(message,type=''){
+  $('status').textContent=message;
+  $('status').className='status '+type;
+}
+
+function parseLink(raw){
+  raw=raw.trim();
+  if(!raw) throw Error('Ông chưa nhập link.');
+
+  let url;
+  try{url=new URL(raw)}
+  catch{throw Error('Link không đúng định dạng URL.')}
+
+  let code,type;
+
+  if(url.protocol==='https:' || url.protocol==='http:'){
+    const host=url.hostname.toLowerCase();
+
+    if(!['roblox.com','www.roblox.com'].includes(host)){
+      throw Error('Chỉ hỗ trợ link từ tên miền Roblox chính thức.');
+    }
+
+    if(!['/share','/share-links'].includes(url.pathname)){
+      throw Error('Đây không phải Roblox Share Link.');
+    }
+
+    code=url.searchParams.get('code');
+    type=url.searchParams.get('type');
+  }
+  else if(url.protocol==='roblox:'){
+    if(url.hostname!=='navigation' || url.pathname!=='/share_links'){
+      throw Error('Deep Link Roblox không đúng cấu trúc.');
+    }
+    code=url.searchParams.get('code');
+    type=url.searchParams.get('type');
+  }
+  else{
+    throw Error('Giao thức link không được hỗ trợ.');
+  }
+
+  if(!code || !type) throw Error('Không tìm thấy code hoặc type.');
+  if(type.toLowerCase()!=='server') throw Error('Link này không phải link Server.');
+  if(code.length>512 || !/^[a-zA-Z0-9_-]+$/.test(code)){
+    throw Error('Share Code không hợp lệ.');
+  }
+
+  return {
+    code,
+    type,
+    original:raw,
+    deepLink:'roblox://navigation/share_links?code='+
+      encodeURIComponent(code)+
+      '&type='+encodeURIComponent(type)
+  };
+}
+
+function check(){
+  try{
+    current=parseLink($('link').value);
+    $('output').textContent=current.deepLink;
+    $('copy').disabled=false;
+    $('open').disabled=false;
+    $('save').disabled=false;
+    setStatus('✓ Link hợp lệ! Share Code đã được giữ nguyên.','good');
+  }catch(error){
+    current=null;
+    $('output').textContent='Chưa có dữ liệu';
+    $('copy').disabled=true;
+    $('open').disabled=true;
+    $('save').disabled=true;
+    setStatus('✕ '+error.message,'error');
+  }
+}
+
+function reset(){
+  $('link').value='';
+  current=null;
+  $('output').textContent='Chưa có dữ liệu';
+  ['copy','open','save'].forEach(id=>$(id).disabled=true);
+  setStatus('Đã xóa. Chờ link mới...');
+}
+
+$('check').onclick=check;
+$('clear').onclick=reset;
+
+$('link').addEventListener('paste',()=>setTimeout(check,100));
+
+$('paste').onclick=async()=>{
+  try{
+    $('link').value=await navigator.clipboard.readText();
+    check();
+  }catch{
+    setStatus('Không đọc được clipboard. Hãy dán thủ công nhé.','warn');
+  }
+};
+
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    toast('✓ Đã copy vào clipboard!');
+  }catch{
+    const area=document.createElement('textarea');
+    area.value=text;
+    document.body.append(area);
+    area.select();
+    const ok=document.execCommand('copy');
+    area.remove();
+    toast(ok?'✓ Đã copy!':'Không thể copy tự động.');
+  }
+}
+
+$('copy').onclick=()=>{
+  if(current) copyText(current.deepLink);
+};
+
+function saveData(){
+  localStorage.setItem(KEY,JSON.stringify(servers));
+  localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
+  localStorage.setItem(STATS_KEY,JSON.stringify(stats));
+  updateStats();
+  renderServers();
+  renderHistory();
+}
+
+function addServer(){
+  if(!current) return;
+
+  const name=$('serverName').value.trim()||'Server chưa đặt tên';
+
+  if(servers.some(s=>s.code===current.code)){
+    toast('Server này đã có trong kho rồi!');
+    return;
+  }
+
+  servers.unshift({
+    id:makeId(),
+    name,
+    code:current.code,
+    type:current.type,
+    link:current.deepLink,
+    original:current.original,
+    favorite:false,
+    created:Date.now(),
+    lastOpened:null
+  });
+
+  saveData();
+  $('serverName').value='';
+  toast('✓ Đã lưu server!');
+}
+
+function makeId(){
+  return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
+}
+
+$('save').onclick=addServer;
+
+function launch(link,name,code){
+  if(!link)return;
+
+  stats.opened++;
+  history.unshift({
+    name:name||'Server chưa đặt tên',
+    code:code||'',
+    time:Date.now()
+  });
+  history=history.slice(0,30);
+
+  const saved=servers.find(s=>s.code===code);
+  if(saved)saved.lastOpened=Date.now();
+
+  saveData();
+
+  // Giữ nguyên cơ chế Deep Link đã được kiểm tra hoạt động.
+  location.href=link;
+
+  toast('Đang gửi yêu cầu mở Roblox...');
+}
+
+$('open').onclick=()=>{
+  if(current) launch(current.deepLink,'Server vừa kiểm tra',current.code);
+};
+
+function updateStats(){
+  $('totalSaved').textContent=servers.length;
+  $('totalOpened').textContent=stats.opened||0;
+  $('totalFav').textContent=servers.filter(s=>s.favorite).length;
+  $('savedCount').textContent=servers.length+' SERVER';
+}
+
+function renderServers(){
+  const query=$('search').value.toLowerCase().trim();
+  const sort=$('sort').value;
+
+  let list=servers.filter(s=>
+    s.name.toLowerCase().includes(query) ||
+    s.code.toLowerCase().includes(query)
+  );
+
+  if(sort==='new')list.sort((a,b)=>b.created-a.created);
+  if(sort==='old')list.sort((a,b)=>a.created-b.created);
+  if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
+  if(sort==='fav')list.sort((a,b)=>Number(b.favorite)-Number(a.favorite));
+
+  const root=$('serverList');
+  root.replaceChildren();
+
+  if(!list.length){
+    const empty=document.createElement('div');
+    empty.className='empty';
+    empty.innerHTML='<div>📭</div>Chưa tìm thấy server nào.';
+    root.append(empty);
+    return;
+  }
+
+  list.forEach(server=>{
+    const card=document.createElement('div');
+    card.className='server';
+
+    const head=document.createElement('div');
+    head.className='server-head';
+
+    const name=document.createElement('div');
+    name.className='server-name';
+    name.textContent=server.name;
+
+    const badge=document.createElement('span');
+    badge.className='server-badge';
+    badge.textContent='VIP SERVER';
+
+    head.append(name,badge);
+
+    const meta=document.createElement('div');
+    meta.className='server-meta';
+    meta.textContent='CODE: '+server.code.slice(0,8)+'…';
+
+    const actions=document.createElement('div');
+    actions.className='server-actions';
+
+    function btn(label,fn,cls=''){
+      const b=document.createElement('button');
+      b.className='btn '+cls;
+      b.textContent=label;
+      b.onclick=fn;
+      return b;
+    }
+
+    actions.append(
+      btn('🚀 Mở server',()=>launch(server.link,server.name,server.code),'primary'),
+      btn('📋 Copy',()=>copyText(server.link)),
+      btn(server.favorite?'★ Đã thích':'☆ Yêu thích',()=>{
+        server.favorite=!server.favorite;
+        saveData();
+        toast(server.favorite?'Đã thêm yêu thích':'Đã bỏ yêu thích');
+      },'gold'),
+      btn('✏️ Đổi tên',()=>{
+        const value=prompt('Tên mới:',server.name);
+        if(value&&value.trim()){
+          server.name=value.trim();
+          saveData();
+          toast('Đã đổi tên server');
+        }
+      }),
+      btn('🗑 Xóa',()=>{
+        if(confirm('Xóa '+server.name+' khỏi kho?')){
+          servers=servers.filter(s=>s.id!==server.id);
+          saveData();
+          toast('Đã xóa server');
+        }
+      },'red')
+    );
+
+    card.append(head,meta,actions);
+    root.append(card);
+  });
+}
+
+function renderHistory(){
+  const root=$('historyList');
+  root.replaceChildren();
+
+  if(!history.length){
+    const empty=document.createElement('div');
+    empty.className='empty';
+    empty.innerHTML='<div>🕘</div>Chưa có server nào được mở.';
+    root.append(empty);
+    return;
+  }
+
+  history.forEach(item=>{
+    const row=document.createElement('div');
+    row.className='history-item';
+
+    const name=document.createElement('strong');
+    name.textContent='🚀 '+item.name;
+
+    const time=document.createElement('span');
+    time.textContent=new Date(item.time).toLocaleString('vi-VN');
+
+    row.append(name,time);
+    root.append(row);
+  });
+}
+
+$('search').oninput=renderServers;
+$('sort').onchange=renderServers;
+
+$('clearHistory').onclick=()=>{
+  if(confirm('Xóa toàn bộ lịch sử mở server?')){
+    history=[];
+    saveData();
+    toast('Đã xóa lịch sử');
+  }
+};
+
+// Export dữ liệu
+$('export').onclick=()=>{
+  const backup={
+    app:'VIPortal',
+    version:2,
+    exportedAt:new Date().toISOString(),
+    servers,
+    history,
+    stats
+  };
+
+  const blob=new Blob([JSON.stringify(backup,null,2)],{
+    type:'application/json'
+  });
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='VIPortal-Backup.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Đã tạo bản sao lưu');
+};
+
+// Import dữ liệu
+$('importBtn').onclick=()=>$('importFile').click();
+
+$('importFile').onchange=async event=>{
+  const file=event.target.files[0];
+  if(!file)return;
+
+  try{
+    const data=JSON.parse(await file.text());
+
+    if(!data || !Array.isArray(data.servers)){
+      throw Error('File sao lưu không đúng

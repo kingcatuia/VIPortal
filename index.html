@@ -1,42 +1,30 @@
 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d19">
-<title>VIPortal 2.0 — Roblox VIP Launcher</title>
-
+<title>VIPortal 2.1 — Roblox VIP Launcher</title>
 <style>
 :root{
   color-scheme:dark;
-  --bg:#080d19;
-  --panel:rgba(18,27,46,.88);
-  --panel2:#0d1729;
-  --border:#263653;
-  --text:#edf3ff;
-  --muted:#8495b2;
-  --blue:#5792ff;
-  --purple:#9870ff;
-  --green:#35dfa5;
-  --red:#ff657d;
+  --bg:#080d19;--panel:#121b2e;--border:#263653;
+  --text:#edf3ff;--muted:#8495b2;
+  --blue:#5792ff;--green:#35dfa5;--red:#ff657d;
   --gold:#ffc96b;
 }
 *{box-sizing:border-box}
 body{
   margin:0;min-height:100vh;color:var(--text);
-  background:
-    radial-gradient(ellipse at 15% 0%,#243d70 0,transparent 38%),
-    radial-gradient(ellipse at 100% 45%,#251c53 0,transparent 35%),
-    var(--bg);
-  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+  background:radial-gradient(ellipse at 15% 0%,#243d70 0,transparent 38%),
+  radial-gradient(ellipse at 100% 45%,#251c53 0,transparent 35%),var(--bg);
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif
 }
-button,input,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer;color:inherit}
 button:disabled{opacity:.4;cursor:not-allowed}
-button:focus-visible,input:focus-visible,textarea:focus-visible{
-  outline:2px solid var(--blue);outline-offset:3px
-}
 .app{width:min(760px,100%);margin:auto;padding:22px 15px 45px}
 header{text-align:center;padding:25px 0 23px}
 .logo{
@@ -44,12 +32,14 @@ header{text-align:center;padding:25px 0 23px}
   display:grid;place-items:center;font-size:34px;
   background:linear-gradient(135deg,#438dff,#8955ed);
   box-shadow:0 10px 45px #477fff55;
-  animation:float 3s ease-in-out infinite;
+  animation:float 3s ease-in-out infinite
 }
 @keyframes float{50%{transform:translateY(-5px)}}
 h1{font-size:34px;letter-spacing:-1.5px;margin:13px 0 4px}
-h1 span{background:linear-gradient(90deg,#72b0ff,#b18aff);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span{
+  background:linear-gradient(90deg,#72b0ff,#b18aff);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
 .subtitle{font-size:12px;color:var(--muted)}
 .version{
   display:inline-block;margin-top:10px;padding:5px 10px;
@@ -57,21 +47,16 @@ h1 span{background:linear-gradient(90deg,#72b0ff,#b18aff);
   color:#9fc2ff;background:#397cff18;font-size:10px;
   letter-spacing:1px;font-weight:800
 }
-.stats{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:9px;margin:8px 0 17px
-}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 0 17px}
 .stat{
-  padding:13px 8px;text-align:center;
-  background:#111b2eaa;border:1px solid var(--border);
-  border-radius:14px;backdrop-filter:blur(12px)
+  padding:13px 8px;text-align:center;background:#111b2eaa;
+  border:1px solid var(--border);border-radius:14px
 }
 .stat strong{display:block;font-size:22px;color:#a9caff}
 .stat span{font-size:10px;color:var(--muted)}
 .tabs{
   display:flex;gap:7px;padding:6px;margin-bottom:15px;
-  border:1px solid var(--border);border-radius:14px;
-  background:#0c1424
+  border:1px solid var(--border);border-radius:14px;background:#0c1424
 }
 .tabs button{
   flex:1;border:0;border-radius:10px;padding:12px 5px;
@@ -79,21 +64,20 @@ h1 span{background:linear-gradient(90deg,#72b0ff,#b18aff);
   font-size:12px;font-weight:750
 }
 .tabs button.active{
-  color:white;background:linear-gradient(100deg,#3479ed,#7655df);
-  box-shadow:0 5px 18px #397cff33
+  color:white;background:linear-gradient(100deg,#3479ed,#7655df)
 }
 .view{display:none}
 .view.active{display:block}
 .panel{
-  background:var(--panel);border:1px solid var(--border);
+  background:rgba(18,27,46,.9);border:1px solid var(--border);
   border-radius:19px;padding:18px;margin-bottom:14px;
-  box-shadow:0 12px 35px #0002;backdrop-filter:blur(15px)
+  box-shadow:0 12px 35px #0002
 }
 .panel-title{
   display:flex;align-items:center;gap:9px;
   font-size:14px;font-weight:800;margin-bottom:15px
 }
-.panel-title .symbol{
+.symbol{
   width:32px;height:32px;border-radius:10px;
   display:grid;place-items:center;background:#397cff22
 }
@@ -101,33 +85,27 @@ h1 span{background:linear-gradient(90deg,#72b0ff,#b18aff);
   display:block;font-size:11px;font-weight:800;
   letter-spacing:.7px;color:#a9bbd8;margin-bottom:9px
 }
-textarea,input{
+textarea,input,select{
   width:100%;background:#080f1d;border:1px solid var(--border);
-  border-radius:12px;padding:13px;color:var(--text);
-  outline:none;transition:border .2s
+  border-radius:12px;padding:13px;color:var(--text);outline:none
 }
 textarea{min-height:112px;resize:vertical;font-size:13px;line-height:1.6}
 input{font-size:13px}
-textarea:focus,input:focus{border-color:var(--blue)}
+textarea:focus,input:focus,select:focus{border-color:var(--blue)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .btn{
   border:1px solid var(--border);border-radius:11px;
-  padding:11px 13px;background:#1a2942;
-  font-size:12px;font-weight:750;transition:.2s
+  padding:11px 13px;background:#1a2942;font-size:12px;font-weight:750
 }
 .btn:active{transform:scale(.97)}
-.btn.primary{
-  border:0;background:linear-gradient(105deg,#397fff,#7655e9);
-  box-shadow:0 5px 17px #397cff30
-}
+.btn.primary{border:0;background:linear-gradient(105deg,#397fff,#7655e9)}
 .btn.green{background:#123b32;border-color:#236b58;color:#6ce7bd}
 .btn.red{color:#ff8193}
 .btn.gold{color:#ffd17e}
 .actions .btn{flex:1;min-width:100px}
 .status{
   margin-top:12px;padding:12px;border-radius:11px;
-  background:#0a1423;color:var(--muted);
-  font-size:12px;line-height:1.5
+  background:#0a1423;color:var(--muted);font-size:12px;line-height:1.5
 }
 .status.good{color:var(--green);background:#103329}
 .status.error{color:var(--red);background:#351b29}
@@ -154,33 +132,25 @@ textarea:focus,input:focus{border-color:var(--blue)}
 }
 .toolbar{display:flex;gap:8px;margin:12px 0}
 .toolbar input{flex:1;min-width:0}
-.toolbar select{
-  max-width:125px;background:#0a1423;color:var(--text);
-  border:1px solid var(--border);border-radius:11px;padding:0 8px;
-  font-size:11px
-}
+.toolbar select{max-width:125px;font-size:11px;padding:0 8px}
 .server{
   padding:14px;background:#0b1525;border:1px solid var(--border);
-  border-radius:14px;margin-top:10px;transition:.2s
+  border-radius:14px;margin-top:10px
 }
-.server:active{transform:scale(.99)}
 .server-head{display:flex;justify-content:space-between;gap:10px}
 .server-name{font-size:13px;font-weight:800;overflow-wrap:anywhere}
 .server-badge{
   flex-shrink:0;font-size:9px;padding:4px 7px;
-  border-radius:20px;background:#173b34;color:#65e5b9;
-  height:max-content
+  border-radius:20px;background:#173b34;color:#65e5b9;height:max-content
 }
 .server-meta{font-size:10px;color:var(--muted);margin-top:7px}
 .server-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .server-actions button{font-size:10px;padding:8px 10px}
-.favorite{color:#ffd16d}
 .empty{text-align:center;padding:30px 10px;color:var(--muted);font-size:12px}
 .empty div{font-size:30px;margin-bottom:10px}
 .history-item{
   display:flex;justify-content:space-between;gap:10px;
-  padding:11px 0;border-bottom:1px solid #26334b;
-  font-size:11px
+  padding:11px 0;border-bottom:1px solid #26334b;font-size:11px
 }
 .history-item:last-child{border:0}
 .history-item span{color:var(--muted)}
@@ -204,7 +174,6 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 }
 </style>
 </head>
-
 <body>
 <div class="app">
 
@@ -212,7 +181,7 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
   <div class="logo">🚀</div>
   <h1>VI<span>Portal</span></h1>
   <div class="subtitle">Your Roblox VIP Server Gateway</div>
-  <div class="version">VERSION 2.0 · VNG READY</div>
+  <div class="version">VERSION 2.1 · LINK FIX</div>
 </header>
 
 <div class="stats">
@@ -227,17 +196,15 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
   <button data-tab="history">🕘 Lịch sử</button>
 </nav>
 
-<!-- HOME -->
 <section class="view active" id="home">
   <div class="panel">
     <div class="panel-title"><span class="symbol">🔗</span> Kết nối server VIP</div>
     <label class="label" for="link">DÁN LINK SERVER ROBLOX</label>
     <textarea id="link" placeholder="Dán link SVV của bạn bè vào đây..."></textarea>
-
     <div class="actions">
       <button class="btn" id="paste">📋 Dán</button>
       <button class="btn" id="clear">✕ Xóa</button>
-      <button class="btn primary" id="check">⚡ Kiểm tra</button>
+      <button class="btn primary" id="check">⚡ Chuyển đổi link</button>
     </div>
     <div id="status" class="status">Chờ link SVV của ông...</div>
   </div>
@@ -246,16 +213,14 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
     <div class="panel-title"><span class="symbol">🎯</span> Deep Link</div>
     <label class="label">LINK DÙNG ĐỂ MỞ ROBLOX VNG</label>
     <div class="output" id="output">Chưa có dữ liệu</div>
-
     <div class="actions">
       <button class="btn" id="copy" disabled>📋 Copy</button>
       <button class="btn primary" id="open" disabled>🚀 VÀO SERVER</button>
     </div>
-
     <div class="info">
       <b>✓ Giữ nguyên Share Code</b><br>
-      VIPortal chuyển link sang Deep Link Roblox, không tự thay đổi mã server.
-      Nếu Roblox VNG xử lý đúng Share Code, ông sẽ được đưa đến SVV tương ứng.
+      Link được chuyển sang cấu trúc Deep Link giống V1.
+      VIPortal không tự thay đổi mã server.
     </div>
   </div>
 
@@ -269,14 +234,12 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
   </div>
 </section>
 
-<!-- SAVED -->
 <section class="view" id="saved">
   <div class="panel">
     <div class="section-head">
       <h2>📁 Kho server của ông</h2>
       <span class="count" id="savedCount">0 SERVER</span>
     </div>
-
     <div class="toolbar">
       <input id="search" placeholder="🔎 Tìm theo tên hoặc code...">
       <select id="sort">
@@ -286,9 +249,7 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
         <option value="fav">Yêu thích</option>
       </select>
     </div>
-
     <div id="serverList"></div>
-
     <hr>
     <div class="panel-title"><span class="symbol">🛡️</span> Sao lưu dữ liệu</div>
     <div class="actions">
@@ -296,11 +257,10 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
       <button class="btn" id="importBtn">⬆ Nhập bản sao</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
     </div>
-    <div class="info">Dữ liệu được lưu trên trình duyệt của thiết bị này. Hãy xuất bản sao nếu muốn chuyển sang điện thoại khác hoặc tránh mất dữ liệu khi xóa dữ liệu trình duyệt.</div>
+    <div class="info">Dữ liệu được lưu trên trình duyệt của thiết bị này. Hãy xuất bản sao nếu muốn chuyển sang điện thoại khác.</div>
   </div>
 </section>
 
-<!-- HISTORY -->
 <section class="view" id="history">
   <div class="panel">
     <div class="section-head">
@@ -312,7 +272,7 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 </section>
 
 <div class="footer">
-  VIPortal 2.0 · Community project<br>
+  VIPortal 2.1 · Community project<br>
   Không liên kết chính thức với Roblox.<br>
   Không yêu cầu tài khoản hoặc mật khẩu Roblox.
 </div>
@@ -323,14 +283,14 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 <script>
 const $ = id => document.getElementById(id);
 
-const KEY = 'viportal_servers_v2';
-const HISTORY_KEY = 'viportal_history_v2';
-const STATS_KEY = 'viportal_stats_v2';
+const KEY='viportal_servers_v2';
+const HISTORY_KEY='viportal_history_v2';
+const STATS_KEY='viportal_stats_v2';
 
-let current = null;
-let servers = [];
-let history = [];
-let stats = {opened:0};
+let current=null;
+let servers=[];
+let history=[];
+let stats={opened:0};
 
 function toast(message){
   const el=$('toast');
@@ -345,34 +305,42 @@ function setStatus(message,type=''){
   $('status').className='status '+type;
 }
 
+/* Chuyển Share Link sang Deep Link theo đúng V1 */
 function parseLink(raw){
-  raw=raw.trim();
-  if(!raw) throw Error('Ông chưa nhập link.');
+  raw=String(raw||'').trim();
+  if(!raw)throw Error('Ông chưa nhập link.');
 
   let url;
-  try{url=new URL(raw)}
-  catch{throw Error('Link không đúng định dạng URL.')}
+  try{
+    url=new URL(raw);
+  }catch{
+    throw Error('Link không đúng định dạng URL.');
+  }
 
-  let code,type;
+  let code=null;
+  let type=null;
 
   if(url.protocol==='https:' || url.protocol==='http:'){
     const host=url.hostname.toLowerCase();
+    const path=url.pathname.replace(/\/+$/,'');
 
     if(!['roblox.com','www.roblox.com'].includes(host)){
-      throw Error('Chỉ hỗ trợ link từ tên miền Roblox chính thức.');
+      throw Error('Tên miền không được hỗ trợ. Hãy dùng link Roblox chính thức.');
     }
 
-    if(!['/share','/share-links'].includes(url.pathname)){
-      throw Error('Đây không phải Roblox Share Link.');
+    if(!['/share','/share-links'].includes(path)){
+      throw Error('Đường dẫn không phải Roblox Share Link.');
     }
 
     code=url.searchParams.get('code');
     type=url.searchParams.get('type');
   }
   else if(url.protocol==='roblox:'){
-    if(url.hostname!=='navigation' || url.pathname!=='/share_links'){
+    if(url.hostname!=='navigation' ||
+       url.pathname.replace(/\/+$/,'')!=='/share_links'){
       throw Error('Deep Link Roblox không đúng cấu trúc.');
     }
+
     code=url.searchParams.get('code');
     type=url.searchParams.get('type');
   }
@@ -380,36 +348,44 @@ function parseLink(raw){
     throw Error('Giao thức link không được hỗ trợ.');
   }
 
-  if(!code || !type) throw Error('Không tìm thấy code hoặc type.');
-  if(type.toLowerCase()!=='server') throw Error('Link này không phải link Server.');
-  if(code.length>512 || !/^[a-zA-Z0-9_-]+$/.test(code)){
-    throw Error('Share Code không hợp lệ.');
+  if(!code || !type){
+    throw Error('Không tìm thấy code hoặc type.');
   }
 
-  return {
-    code,
-    type,
-    original:raw,
-    deepLink:'roblox://navigation/share_links?code='+
-      encodeURIComponent(code)+
-      '&type='+encodeURIComponent(type)
-  };
+  if(type.toLowerCase()!=='server'){
+    throw Error('Link này không phải link Server.');
+  }
+
+  if(code.length>512 || !/^[a-zA-Z0-9_-]+$/.test(code)){
+    throw Error('Mã Share Code không hợp lệ.');
+  }
+
+  // Giữ nguyên cách tạo Deep Link đã chạy ở V1.
+  const deepLink=
+    'roblox://navigation/share_links?code='+
+    encodeURIComponent(code)+
+    '&type='+encodeURIComponent(type);
+
+  return {code,type,original:raw,deepLink};
 }
 
 function check(){
   try{
-    current=parseLink($('link').value);
-    $('output').textContent=current.deepLink;
+    const result=parseLink($('link').value);
+    current=result;
+
+    $('output').textContent=result.deepLink;
     $('copy').disabled=false;
     $('open').disabled=false;
     $('save').disabled=false;
-    setStatus('✓ Link hợp lệ! Share Code đã được giữ nguyên.','good');
+
+    setStatus('✓ Chuyển đổi thành công! Share Code đã được giữ nguyên.','good');
   }catch(error){
     current=null;
     $('output').textContent='Chưa có dữ liệu';
-    $('copy').disabled=true;
-    $('open').disabled=true;
-    $('save').disabled=true;
+
+    ['copy','open','save'].forEach(id=>$(id).disabled=true);
+
     setStatus('✕ '+error.message,'error');
   }
 }
@@ -425,7 +401,9 @@ function reset(){
 $('check').onclick=check;
 $('clear').onclick=reset;
 
-$('link').addEventListener('paste',()=>setTimeout(check,100));
+$('link').addEventListener('paste',()=>{
+  setTimeout(check,150);
+});
 
 $('paste').onclick=async()=>{
   try{
@@ -452,20 +430,34 @@ async function copyText(text){
 }
 
 $('copy').onclick=()=>{
-  if(current) copyText(current.deepLink);
+  if(current)copyText(current.deepLink);
 };
 
+/* Lưu dữ liệu an toàn */
 function saveData(){
-  localStorage.setItem(KEY,JSON.stringify(servers));
-  localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
-  localStorage.setItem(STATS_KEY,JSON.stringify(stats));
-  updateStats();
-  renderServers();
-  renderHistory();
+  try{
+    localStorage.setItem(KEY,JSON.stringify(servers));
+    localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
+    localStorage.setItem(STATS_KEY,JSON.stringify(stats));
+  }catch(error){
+    console.warn('VIPortal: Không thể lưu dữ liệu:',error);
+  }
+
+  try{
+    updateStats();
+    renderServers();
+    renderHistory();
+  }catch(error){
+    console.warn('VIPortal: Lỗi cập nhật giao diện:',error);
+  }
+}
+
+function makeId(){
+  return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
 }
 
 function addServer(){
-  if(!current) return;
+  if(!current)return;
 
   const name=$('serverName').value.trim()||'Server chưa đặt tên';
 
@@ -491,36 +483,47 @@ function addServer(){
   toast('✓ Đã lưu server!');
 }
 
-function makeId(){
-  return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
-}
-
 $('save').onclick=addServer;
 
+/* Mở Roblox: điều hướng Deep Link trước, lưu lịch sử không được chặn */
 function launch(link,name,code){
   if(!link)return;
 
-  stats.opened++;
-  history.unshift({
-    name:name||'Server chưa đặt tên',
-    code:code||'',
-    time:Date.now()
-  });
-  history=history.slice(0,30);
+  try{
+    const parsed=parseLink(link);
+    link=parsed.deepLink;
+  }catch(error){
+    toast('Deep Link không hợp lệ!');
+    return;
+  }
 
-  const saved=servers.find(s=>s.code===code);
-  if(saved)saved.lastOpened=Date.now();
+  try{
+    stats.opened=(Number(stats.opened)||0)+1;
 
-  saveData();
+    history.unshift({
+      name:name||'Server chưa đặt tên',
+      code:code||'',
+      time:Date.now()
+    });
 
-  // Giữ nguyên cơ chế Deep Link đã được kiểm tra hoạt động.
-  location.href=link;
+    history=history.slice(0,30);
 
-  toast('Đang gửi yêu cầu mở Roblox...');
+    const saved=servers.find(s=>s.code===code);
+    if(saved)saved.lastOpened=Date.now();
+
+    localStorage.setItem(KEY,JSON.stringify(servers));
+    localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
+    localStorage.setItem(STATS_KEY,JSON.stringify(stats));
+  }catch(error){
+    console.warn('VIPortal: Không lưu được lịch sử:',error);
+  }
+
+  // Không chạy thêm thao tác giao diện trước khi mở Roblox.
+  window.location.href=link;
 }
 
 $('open').onclick=()=>{
-  if(current) launch(current.deepLink,'Server vừa kiểm tra',current.code);
+  if(current)launch(current.deepLink,'Server vừa kiểm tra',current.code);
 };
 
 function updateStats(){
@@ -535,13 +538,13 @@ function renderServers(){
   const sort=$('sort').value;
 
   let list=servers.filter(s=>
-    s.name.toLowerCase().includes(query) ||
-    s.code.toLowerCase().includes(query)
+    String(s.name||'').toLowerCase().includes(query) ||
+    String(s.code||'').toLowerCase().includes(query)
   );
 
-  if(sort==='new')list.sort((a,b)=>b.created-a.created);
-  if(sort==='old')list.sort((a,b)=>a.created-b.created);
-  if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
+  if(sort==='new')list.sort((a,b)=>(b.created||0)-(a.created||0));
+  if(sort==='old')list.sort((a,b)=>(a.created||0)-(b.created||0));
+  if(sort==='name')list.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
   if(sort==='fav')list.sort((a,b)=>Number(b.favorite)-Number(a.favorite));
 
   const root=$('serverList');
@@ -564,7 +567,7 @@ function renderServers(){
 
     const name=document.createElement('div');
     name.className='server-name';
-    name.textContent=server.name;
+    name.textContent=server.name||'Server chưa đặt tên';
 
     const badge=document.createElement('span');
     badge.className='server-badge';
@@ -574,7 +577,7 @@ function renderServers(){
 
     const meta=document.createElement('div');
     meta.className='server-meta';
-    meta.textContent='CODE: '+server.code.slice(0,8)+'…';
+    meta.textContent='CODE: '+String(server.code||'').slice(0,8)+'…';
 
     const actions=document.createElement('div');
     actions.className='server-actions';
@@ -588,13 +591,18 @@ function renderServers(){
     }
 
     actions.append(
-      btn('🚀 Mở server',()=>launch(server.link,server.name,server.code),'primary'),
-      btn('📋 Copy',()=>copyText(server.link)),
+      btn('🚀 Mở server',()=>{
+        launch(server.link,server.name,server.code);
+      },'primary'),
+
+      btn('📋 Copy',()=>copyText(server.link||'')),
+
       btn(server.favorite?'★ Đã thích':'☆ Yêu thích',()=>{
         server.favorite=!server.favorite;
         saveData();
         toast(server.favorite?'Đã thêm yêu thích':'Đã bỏ yêu thích');
       },'gold'),
+
       btn('✏️ Đổi tên',()=>{
         const value=prompt('Tên mới:',server.name);
         if(value&&value.trim()){
@@ -603,6 +611,7 @@ function renderServers(){
           toast('Đã đổi tên server');
         }
       }),
+
       btn('🗑 Xóa',()=>{
         if(confirm('Xóa '+server.name+' khỏi kho?')){
           servers=servers.filter(s=>s.id!==server.id);
@@ -634,10 +643,10 @@ function renderHistory(){
     row.className='history-item';
 
     const name=document.createElement('strong');
-    name.textContent='🚀 '+item.name;
+    name.textContent='🚀 '+(item.name||'Server');
 
     const time=document.createElement('span');
-    time.textContent=new Date(item.time).toLocaleString('vi-VN');
+    time.textContent=item.time?new Date(item.time).toLocaleString('vi-VN'):'';
 
     row.append(name,time);
     root.append(row);
@@ -655,30 +664,28 @@ $('clearHistory').onclick=()=>{
   }
 };
 
-// Export dữ liệu
 $('export').onclick=()=>{
   const backup={
     app:'VIPortal',
     version:2,
     exportedAt:new Date().toISOString(),
-    servers,
-    history,
-    stats
+    servers,history,stats
   };
 
   const blob=new Blob([JSON.stringify(backup,null,2)],{
     type:'application/json'
   });
+
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;
   a.download='VIPortal-Backup.json';
   a.click();
-  URL.revokeObjectURL(url);
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
   toast('Đã tạo bản sao lưu');
 };
 
-// Import dữ liệu
 $('importBtn').onclick=()=>$('importFile').click();
 
 $('importFile').onchange=async event=>{
@@ -688,5 +695,91 @@ $('importFile').onchange=async event=>{
   try{
     const data=JSON.parse(await file.text());
 
-    if(!data || !Array.isArray(data.servers)){
-      throw Error('File sao lưu không đúng
+    if(!data||!Array.isArray(data.servers)){
+      throw Error('File sao lưu không đúng định dạng.');
+    }
+
+    if(!confirm('Nhập '+data.servers.length+' server? Server trùng code sẽ được bỏ qua.'))return;
+
+    const existing=new Set(servers.map(s=>s.code));
+    let added=0;
+
+    data.servers.forEach(s=>{
+      if(!s||typeof s.code!=='string'||!s.link)return;
+      if(existing.has(s.code))return;
+
+      let link=s.link;
+
+      // Chuẩn hóa link đã lưu nếu có thể.
+      try{
+        link=parseLink(link).deepLink;
+      }catch{
+        return;
+      }
+
+      servers.push({
+        id:makeId(),
+        name:String(s.name||'Server đã nhập'),
+        code:s.code,
+        type:'Server',
+        link,
+        original:String(s.original||''),
+        favorite:!!s.favorite,
+        created:Date.now(),
+        lastOpened:null
+      });
+
+      existing.add(s.code);
+      added++;
+    });
+
+    saveData();
+    toast('Đã nhập '+added+' server mới!');
+  }catch(error){
+    alert(error.message||'Không thể đọc file sao lưu.');
+  }finally{
+    event.target.value='';
+  }
+};
+
+document.querySelectorAll('[data-tab]').forEach(button=>{
+  button.onclick=()=>{
+    document.querySelectorAll('[data-tab]').forEach(b=>
+      b.classList.toggle('active',b===button)
+    );
+
+    document.querySelectorAll('.view').forEach(view=>
+      view.classList.toggle('active',view.id===button.dataset.tab)
+    );
+  };
+});
+
+/* Khởi tạo và kiểm tra dữ liệu cũ */
+function load(){
+  try{
+    const a=JSON.parse(localStorage.getItem(KEY)||'[]');
+    const b=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');
+    const c=JSON.parse(localStorage.getItem(STATS_KEY)||'{}');
+
+    servers=Array.isArray(a)?a.filter(s=>
+      s&&typeof s==='object'&&typeof s.code==='string'&&typeof s.link==='string'
+    ):[ ];
+
+    history=Array.isArray(b)?b.filter(x=>x&&typeof x==='object'):[ ];
+    stats={opened:Number(c.opened)||0};
+  }catch(error){
+    console.warn('VIPortal: Dữ liệu lưu bị lỗi:',error);
+    servers=[];
+    history=[];
+    stats={opened:0};
+  }
+
+  updateStats();
+  renderServers();
+  renderHistory();
+}
+
+load();
+</script>
+</body>
+</html>

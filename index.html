@@ -5,13 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101318">
-<title>VIPortal 2.1 — Roblox VIP Launcher</title>
+<meta name="color-scheme" content="dark">
+<title>VIPortal 2.2 — Roblox VIP Launcher</title>
 
 <script>
 try {
-  const savedTheme = localStorage.getItem('viportal_theme_v1');
-  if (savedTheme === 'light' || savedTheme === 'dark') {
-    document.documentElement.dataset.theme = savedTheme;
+  const theme = localStorage.getItem('viportal_theme_v1');
+  if (theme === 'light' || theme === 'dark') {
+    document.documentElement.dataset.theme = theme;
   }
 } catch {}
 </script>
@@ -19,701 +20,601 @@ try {
 <style>
 :root {
   color-scheme: dark;
-  --bg: #101318;
-  --surface: #191e25;
-  --surface-2: #151a20;
-  --input: #11161c;
-  --border: #2b333e;
-  --text: #e9edf2;
-  --muted: #9aa4b1;
-  --accent: #79a8e8;
-  --accent-strong: #477fc9;
-  --accent-soft: #24364d;
-  --good: #65c99c;
-  --good-bg: #193329;
-  --danger: #e58b94;
-  --danger-bg: #3a2529;
-  --warning: #e5c27c;
-  --warning-bg: #392f1c;
-  --shadow: 0 8px 25px rgba(0,0,0,.12);
+  --bg:#101318;
+  --surface:#191e25;
+  --surface2:#151a20;
+  --input:#11161c;
+  --border:#2b333e;
+  --text:#e9edf2;
+  --muted:#9aa4b1;
+  --accent:#79a8e8;
+  --accentStrong:#477fc9;
+  --accentSoft:#24364d;
+  --good:#65c99c;
+  --goodBg:#193329;
+  --danger:#e58b94;
+  --dangerBg:#3a2529;
+  --warning:#e5c27c;
+  --warningBg:#392f1c;
+  --shadow:0 8px 25px rgba(0,0,0,.12);
 }
 
 :root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f3f5f7;
-  --surface: #ffffff;
-  --surface-2: #f7f8fa;
-  --input: #ffffff;
-  --border: #e0e5eb;
-  --text: #202833;
-  --muted: #75808e;
-  --accent: #386da9;
-  --accent-strong: #315f96;
-  --accent-soft: #e7eff9;
-  --good: #267b58;
-  --good-bg: #e8f5ee;
-  --danger: #b94d5b;
-  --danger-bg: #f9e9eb;
-  --warning: #946d24;
-  --warning-bg: #fbf3df;
-  --shadow: 0 5px 18px rgba(30,45,65,.05);
+  color-scheme:light;
+  --bg:#f3f5f7;
+  --surface:#fff;
+  --surface2:#f7f8fa;
+  --input:#fff;
+  --border:#e0e5eb;
+  --text:#202833;
+  --muted:#75808e;
+  --accent:#386da9;
+  --accentStrong:#315f96;
+  --accentSoft:#e7eff9;
+  --good:#267b58;
+  --goodBg:#e8f5ee;
+  --danger:#b94d5b;
+  --dangerBg:#f9e9eb;
+  --warning:#946d24;
+  --warningBg:#fbf3df;
+  --shadow:0 5px 18px rgba(30,45,65,.05);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  transition: background .18s, color .18s;
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  transition:background .18s,color .18s;
 }
 
-button, input, textarea, select {
-  font: inherit;
-}
-
-button {
-  color: inherit;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .42;
-  cursor: not-allowed;
-}
+button,input,textarea,select { font:inherit; }
+button { color:inherit; cursor:pointer; }
+button:disabled { opacity:.42; cursor:not-allowed; }
 
 .app {
-  width: min(920px, 100%);
-  margin: auto;
-  padding: 25px 18px 42px;
+  width:min(920px,100%);
+  margin:auto;
+  padding:25px 18px 42px;
 }
 
-/* Header */
 .topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:20px;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  min-width: 0;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-width:0;
 }
 
 .logo {
-  width: 49px;
-  height: 49px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  background: var(--accent-strong);
-  color: #fff;
-  font-size: 23px;
-  font-weight: 900;
-  letter-spacing: -2px;
+  width:49px;
+  height:49px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:var(--accentStrong);
+  color:#fff;
+  font-size:23px;
+  font-weight:900;
 }
 
 .brand h1 {
-  margin: 0;
-  font-size: 27px;
-  letter-spacing: -1.1px;
-  line-height: 1.2;
+  margin:0;
+  font-size:27px;
+  letter-spacing:-1.1px;
 }
 
-.brand h1 span {
-  color: var(--accent);
-}
+.brand h1 span { color:var(--accent); }
 
 .subtitle {
-  margin-top: 4px;
-  font-size: 11px;
-  color: var(--muted);
+  margin-top:4px;
+  color:var(--muted);
+  font-size:11px;
 }
 
 .header-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 9px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:9px;
 }
 
 .version {
-  display: inline-block;
-  padding: 5px 9px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .6px;
+  padding:5px 9px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.6px;
 }
 
 .theme-picker {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  padding: 3px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 9px;
+  display:flex;
+  gap:3px;
+  padding:3px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:9px;
 }
 
 .theme-picker button {
-  border: 0;
-  border-radius: 6px;
-  padding: 7px 10px;
-  color: var(--muted);
-  background: transparent;
-  font-size: 11px;
-  font-weight: 700;
+  padding:7px 10px;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
 }
 
 .theme-picker button.active {
-  color: var(--text);
-  background: var(--accent-soft);
+  background:var(--accentSoft);
+  color:var(--text);
 }
 
-/* Statistics */
 .stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 11px;
-  margin-bottom: 17px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:11px;
+  margin-bottom:17px;
 }
 
 .stat {
-  padding: 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 13px;
+  padding:14px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:13px;
 }
 
 .stat strong {
-  display: block;
-  font-size: 23px;
-  line-height: 1.3;
-  font-weight: 800;
-  letter-spacing: -.5px;
+  display:block;
+  font-size:23px;
+  font-weight:800;
 }
 
 .stat span {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: .5px;
+  display:block;
+  margin-top:4px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:750;
+  letter-spacing:.5px;
 }
 
-/* Navigation */
 .tabs {
-  display: flex;
-  gap: 5px;
-  padding: 5px;
-  margin-bottom: 17px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  display:flex;
+  gap:5px;
+  padding:5px;
+  margin-bottom:17px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:12px;
 }
 
 .tabs button {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 8px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 750;
+  flex:1;
+  min-width:0;
+  padding:12px 8px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:750;
 }
 
 .tabs button.active {
-  color: var(--text);
-  background: var(--accent-soft);
+  background:var(--accentSoft);
+  color:var(--text);
 }
 
-.view {
-  display: none;
-}
+.view { display:none; }
+.view.active { display:block; }
 
-.view.active {
-  display: block;
-}
-
-/* Panels and layout */
 .home-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(245px, .7fr);
-  gap: 14px;
-  align-items: start;
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(245px,.7fr);
+  gap:14px;
+  align-items:start;
 }
 
-.home-main,
-.home-side {
-  min-width: 0;
-}
+.home-main,.home-side { min-width:0; }
 
 .panel {
-  min-width: 0;
-  padding: 19px;
-  margin-bottom: 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  box-shadow: var(--shadow);
+  min-width:0;
+  padding:19px;
+  margin-bottom:14px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:15px;
+  box-shadow:var(--shadow);
 }
 
 .panel-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 17px;
-  font-size: 14px;
-  font-weight: 800;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:17px;
+  font-size:14px;
+  font-weight:800;
 }
 
 .symbol {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--surface-2);
-  font-size: 15px;
+  width:32px;
+  height:32px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface2);
 }
 
 .label {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .6px;
+  display:block;
+  margin-bottom:8px;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.6px;
 }
 
-textarea,
-input,
-select {
-  width: 100%;
-  min-width: 0;
-  padding: 12px;
-  color: var(--text);
-  background: var(--input);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  outline: none;
-  font-size: 13px;
+textarea,input,select {
+  width:100%;
+  min-width:0;
+  padding:12px;
+  color:var(--text);
+  background:var(--input);
+  border:1px solid var(--border);
+  border-radius:10px;
+  outline:none;
+  font-size:13px;
 }
 
 textarea {
-  min-height: 122px;
-  resize: vertical;
-  line-height: 1.6;
+  min-height:122px;
+  resize:vertical;
+  line-height:1.6;
 }
 
-textarea::placeholder,
-input::placeholder {
-  color: var(--muted);
-  opacity: .75;
+textarea::placeholder,input::placeholder {
+  color:var(--muted);
+  opacity:.75;
 }
 
-textarea:focus,
-input:focus,
-select:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent-soft);
+textarea:focus,input:focus,select:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px var(--accentSoft);
 }
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
 }
 
 .btn {
-  min-height: 40px;
-  padding: 10px 13px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 11px;
-  font-weight: 750;
-  transition: background .15s, border-color .15s;
+  min-height:40px;
+  padding:10px 13px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface2);
+  color:var(--text);
+  font-size:11px;
+  font-weight:750;
+  transition:background .15s,border-color .15s;
 }
 
-.btn:active {
-  transform: scale(.98);
-}
+.btn:active { transform:scale(.98); }
 
 .btn.primary {
-  color: #fff;
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
-}
-
-.btn.primary:hover {
-  filter: brightness(1.08);
+  color:#fff;
+  background:var(--accentStrong);
+  border-color:var(--accentStrong);
 }
 
 .btn.green {
-  color: var(--good);
-  background: var(--good-bg);
-  border-color: var(--good-bg);
+  color:var(--good);
+  background:var(--goodBg);
+  border-color:var(--goodBg);
 }
 
-.btn.red {
-  color: var(--danger);
-}
-
-.btn.gold {
-  color: var(--warning);
-}
+.btn.red { color:var(--danger); }
+.btn.gold { color:var(--warning); }
 
 .actions .btn {
-  flex: 1;
-  min-width: 90px;
+  flex:1;
+  min-width:90px;
 }
 
 .status {
-  margin-top: 12px;
-  padding: 11px 12px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+  margin-top:12px;
+  padding:11px 12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface2);
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
 }
 
 .status.good {
-  color: var(--good);
-  background: var(--good-bg);
-  border-color: transparent;
+  color:var(--good);
+  background:var(--goodBg);
+  border-color:transparent;
 }
 
 .status.error {
-  color: var(--danger);
-  background: var(--danger-bg);
-  border-color: transparent;
+  color:var(--danger);
+  background:var(--dangerBg);
+  border-color:transparent;
 }
 
 .status.warn {
-  color: var(--warning);
-  background: var(--warning-bg);
-  border-color: transparent;
+  color:var(--warning);
+  background:var(--warningBg);
+  border-color:transparent;
 }
 
 .output {
-  min-height: 53px;
-  padding: 13px;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  background: var(--input);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--accent);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 11px;
-  line-height: 1.7;
+  min-height:53px;
+  padding:13px;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  background:var(--input);
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--accent);
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:11px;
+  line-height:1.7;
 }
 
 .info {
-  margin-top: 13px;
-  padding: 11px 12px;
-  border-radius: 9px;
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.7;
+  margin-top:13px;
+  padding:11px 12px;
+  border-radius:9px;
+  background:var(--surface2);
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
 }
 
-.info b {
-  color: var(--text);
-}
+.info b { color:var(--text); }
 
 .side-note {
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface2);
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
 }
 
 .side-note strong {
-  display: block;
-  margin-bottom: 5px;
-  color: var(--text);
+  display:block;
+  margin-bottom:5px;
+  color:var(--text);
 }
 
-/* Saved servers */
 .section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 13px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:13px;
 }
 
 .section-head h2 {
-  margin: 0;
-  font-size: 14px;
+  margin:0;
+  font-size:14px;
 }
 
 .count {
-  flex-shrink: 0;
-  padding: 5px 8px;
-  border-radius: 7px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 10px;
-  font-weight: 800;
+  flex-shrink:0;
+  padding:5px 8px;
+  border-radius:7px;
+  background:var(--accentSoft);
+  color:var(--accent);
+  font-size:10px;
+  font-weight:800;
 }
 
 .toolbar {
-  display: flex;
-  gap: 8px;
-  margin: 12px 0;
+  display:flex;
+  gap:8px;
+  margin:12px 0;
 }
 
-.toolbar input {
-  flex: 1;
-}
+.toolbar input { flex:1; }
 
 .toolbar select {
-  width: 125px;
-  padding: 0 8px;
-  font-size: 11px;
+  width:125px;
+  padding:0 8px;
+  font-size:11px;
 }
 
 .server {
-  padding: 14px;
-  margin-top: 10px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  padding:14px;
+  margin-top:10px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:12px;
 }
 
 .server-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
 }
 
 .server-name {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font-size: 13px;
-  font-weight: 800;
+  min-width:0;
+  overflow-wrap:anywhere;
+  font-size:13px;
+  font-weight:800;
 }
 
 .server-badge {
-  flex-shrink: 0;
-  padding: 4px 7px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 750;
+  flex-shrink:0;
+  padding:4px 7px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:750;
 }
 
 .server-meta {
-  margin-top: 7px;
-  color: var(--muted);
-  font-size: 10px;
+  margin-top:7px;
+  color:var(--muted);
+  font-size:10px;
 }
 
 .server-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:12px;
 }
 
 .server-actions button {
-  min-height: 34px;
-  padding: 7px 9px;
-  font-size: 10px;
+  min-height:34px;
+  padding:7px 9px;
+  font-size:10px;
 }
 
 .empty {
-  padding: 28px 10px;
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
+  padding:28px 10px;
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
 }
 
 .empty div {
-  margin-bottom: 8px;
-  font-size: 25px;
+  margin-bottom:8px;
+  font-size:25px;
 }
 
 hr {
-  height: 1px;
-  margin: 19px 0;
-  border: 0;
-  background: var(--border);
+  height:1px;
+  margin:19px 0;
+  border:0;
+  background:var(--border);
 }
 
-/* History */
 .history-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 2px;
-  border-bottom: 1px solid var(--border);
-  font-size: 11px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:13px 2px;
+  border-bottom:1px solid var(--border);
+  font-size:11px;
 }
 
-.history-item:last-child {
-  border-bottom: 0;
-}
+.history-item:last-child { border-bottom:0; }
 
 .history-item strong {
-  min-width: 0;
-  overflow-wrap: anywhere;
+  min-width:0;
+  overflow-wrap:anywhere;
 }
 
 .history-item span {
-  flex-shrink: 0;
-  color: var(--muted);
-  font-size: 10px;
+  flex-shrink:0;
+  color:var(--muted);
+  font-size:10px;
 }
 
-/* Footer and toast */
 .footer {
-  margin-top: 26px;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.8;
-  text-align: center;
+  margin-top:26px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8;
+  text-align:center;
 }
 
 .toast {
-  position: fixed;
-  z-index: 20;
-  left: 50%;
-  bottom: 20px;
-  width: max-content;
-  max-width: 90%;
-  padding: 11px 16px;
-  transform: translate(-50%, 15px);
-  opacity: 0;
-  pointer-events: none;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: var(--shadow);
-  font-size: 11px;
-  text-align: center;
-  transition: .2s;
+  position:fixed;
+  z-index:20;
+  left:50%;
+  bottom:20px;
+  width:max-content;
+  max-width:90%;
+  padding:11px 16px;
+  transform:translate(-50%,15px);
+  opacity:0;
+  pointer-events:none;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface);
+  color:var(--text);
+  box-shadow:var(--shadow);
+  font-size:11px;
+  text-align:center;
+  transition:.2s;
 }
 
 .toast.show {
-  transform: translate(-50%, 0);
-  opacity: 1;
+  transform:translate(-50%,0);
+  opacity:1;
 }
 
-/* Responsive */
-@media (max-width: 650px) {
-  .app {
-    padding: 17px 13px 32px;
-  }
-
-  .home-layout {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .home-side {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .panel {
-    padding: 16px;
-  }
+@media(max-width:650px) {
+  .app { padding:17px 13px 32px; }
+  .home-layout { grid-template-columns:1fr; gap:0; }
+  .panel { padding:16px; }
 }
 
-@media (max-width: 420px) {
-  .topbar {
-    align-items: flex-start;
-  }
-
-  .brand {
-    gap: 9px;
-  }
-
+@media(max-width:420px) {
+  .topbar { align-items:flex-start; }
+  .brand { gap:9px; }
   .logo {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-    font-size: 20px;
+    width:42px;
+    height:42px;
+    border-radius:11px;
+    font-size:20px;
   }
-
-  .brand h1 {
-    font-size: 23px;
-  }
-
-  .subtitle {
-    font-size: 10px;
-  }
-
-  .version {
-    font-size: 8px;
-  }
-
+  .brand h1 { font-size:23px; }
+  .subtitle { font-size:10px; }
+  .version { font-size:8px; }
   .theme-picker button {
-    padding: 6px 8px;
-    font-size: 10px;
+    padding:6px 8px;
+    font-size:10px;
   }
-
-  .stats {
-    gap: 7px;
-  }
-
-  .stat {
-    padding: 11px 8px;
-  }
-
-  .stat strong {
-    font-size: 20px;
-  }
-
-  .stat span {
-    font-size: 8px;
-  }
-
+  .stats { gap:7px; }
+  .stat { padding:11px 8px; }
+  .stat strong { font-size:20px; }
+  .stat span { font-size:8px; }
   .tabs button {
-    padding: 11px 4px;
-    font-size: 10px;
+    padding:11px 4px;
+    font-size:10px;
   }
+  .toolbar select { width:108px; }
+  .btn { padding:9px 10px; }
+}
 
-  .toolbar select {
-    width: 108px;
-  }
-
-  .btn {
-    padding: 9px 10px;
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    transition:none!important;
+    animation:none!important;
+    scroll-behavior:auto!important;
   }
 }
 </style>
@@ -732,7 +633,7 @@ hr {
   </div>
 
   <div class="header-right">
-    <div class="version">VERSION 2.1 · LINK FIX</div>
+    <div class="version">VERSION 2.2 · STABILITY</div>
     <div class="theme-picker" role="group" aria-label="Chọn giao diện">
       <button type="button" data-theme-choice="light">☀ Sáng</button>
       <button type="button" data-theme-choice="dark">☾ Tối</button>
@@ -747,7 +648,7 @@ hr {
   </div>
   <div class="stat">
     <strong id="totalOpened">0</strong>
-    <span>LƯỢT MỞ</span>
+    <span>LƯỢT THỬ MỞ</span>
   </div>
   <div class="stat">
     <strong id="totalFav">0</strong>
@@ -763,7 +664,6 @@ hr {
 
 <section class="view active" id="home">
   <div class="home-layout">
-
     <div class="home-main">
       <div class="panel">
         <div class="panel-title">
@@ -780,7 +680,9 @@ hr {
           <button class="btn primary" id="check">Chuyển đổi link</button>
         </div>
 
-        <div id="status" class="status">Chờ link SVV của ông...</div>
+        <div id="status" class="status" role="status" aria-live="polite">
+          Chờ link SVV của ông...
+        </div>
       </div>
 
       <div class="panel">
@@ -799,7 +701,7 @@ hr {
 
         <div class="info">
           <b>Giữ nguyên Share Code và Type.</b><br>
-          VIPortal chuyển link theo cấu trúc Deep Link đang sử dụng, không tự thay đổi mã server.
+          VIPortal chỉ chuyển đổi cấu trúc link, không tự thay đổi mã server hay tìm server khác.
         </div>
       </div>
     </div>
@@ -812,7 +714,7 @@ hr {
         </div>
 
         <label class="label" for="serverName">TÊN SERVER</label>
-        <input id="serverName" placeholder="Ví dụ: SVV của Nam...">
+        <input id="serverName" maxlength="80" placeholder="Ví dụ: SVV của Nam...">
 
         <div class="actions">
           <button class="btn primary" id="save" disabled>＋ Lưu server này</button>
@@ -832,7 +734,6 @@ hr {
         </div>
       </div>
     </div>
-
   </div>
 </section>
 
@@ -869,7 +770,8 @@ hr {
     </div>
 
     <div class="info">
-      Dữ liệu được lưu trên trình duyệt của thiết bị này. Hãy xuất bản sao nếu muốn chuyển sang điện thoại khác.
+      Dữ liệu lưu trên trình duyệt của thiết bị này. Xuất bản sao để chuyển sang điện thoại khác.
+      Khi nhập backup, server và lịch sử sẽ được gộp vào dữ liệu hiện tại.
     </div>
   </div>
 </section>
@@ -885,16 +787,17 @@ hr {
 </section>
 
 <div class="footer">
-  VIPortal 2.1 · Community project<br>
+  VIPortal 2.2 · Community project<br>
   Không liên kết chính thức với Roblox.<br>
   Không yêu cầu tài khoản hoặc mật khẩu Roblox.
 </div>
-
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+'use strict';
+
 const $ = id => document.getElementById(id);
 
 const KEY = 'viportal_servers_v2';
@@ -902,16 +805,19 @@ const HISTORY_KEY = 'viportal_history_v2';
 const STATS_KEY = 'viportal_stats_v2';
 const THEME_KEY = 'viportal_theme_v1';
 
+const MAX_SERVERS = 2000;
+const MAX_HISTORY = 30;
+const MAX_BACKUP_SIZE = 5 * 1024 * 1024;
+
 let current = null;
 let servers = [];
 let history = [];
 let stats = { opened: 0 };
+let toastTimer = null;
 
-/* Giao diện sáng / tối */
+/* Theme */
 function applyTheme(theme, persist = false) {
-  if (theme !== 'light' && theme !== 'dark') {
-    theme = 'dark';
-  }
+  if (theme !== 'light' && theme !== 'dark') theme = 'dark';
 
   document.documentElement.dataset.theme = theme;
 
@@ -926,11 +832,15 @@ function applyTheme(theme, persist = false) {
     meta.content = theme === 'light' ? '#f3f5f7' : '#101318';
   }
 
+  const colorScheme = document.querySelector('meta[name="color-scheme"]');
+  if (colorScheme) colorScheme.content = theme;
+
   if (persist) {
     try {
       localStorage.setItem(THEME_KEY, theme);
     } catch (error) {
-      console.warn('VIPortal: Không lưu được giao diện:', error);
+      console.warn('Không lưu được giao diện:', error);
+      toast('Không thể lưu tùy chọn giao diện.');
     }
   }
 }
@@ -943,16 +853,16 @@ document.querySelectorAll('[data-theme-choice]').forEach(button => {
 
 applyTheme(document.documentElement.dataset.theme || 'dark');
 
-/* Thông báo */
+/* Notifications */
 function toast(message) {
   const el = $('toast');
-  el.textContent = message;
+  el.textContent = String(message);
   el.classList.add('show');
 
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => {
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
     el.classList.remove('show');
-  }, 2300);
+  }, 2400);
 }
 
 function setStatus(message, type = '') {
@@ -960,13 +870,58 @@ function setStatus(message, type = '') {
   $('status').className = 'status ' + type;
 }
 
-/* Chuyển Share Link sang Deep Link theo đúng cơ chế V1 */
+/* Safe storage */
+function readStored(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value === null ? fallback : JSON.parse(value);
+  } catch (error) {
+    console.warn('Không đọc được dữ liệu:', key, error);
+    return fallback;
+  }
+}
+
+function writeStored(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    console.warn('Không lưu được dữ liệu:', key, error);
+    return false;
+  }
+}
+
+function persistAll() {
+  const results = [
+    writeStored(KEY, servers),
+    writeStored(HISTORY_KEY, history),
+    writeStored(STATS_KEY, stats)
+  ];
+
+  updateStats();
+  renderServers();
+  renderHistory();
+
+  if (results.some(result => !result)) {
+    toast('Một phần dữ liệu chưa lưu được. Hãy xuất backup!');
+    return false;
+  }
+
+  return true;
+}
+
+/* Link conversion */
+function makeDeepLink(code, type) {
+  return 'roblox://navigation/share_links?code=' +
+    encodeURIComponent(code) +
+    '&type=' +
+    encodeURIComponent(type);
+}
+
 function parseLink(raw) {
   raw = String(raw || '').trim();
 
-  if (!raw) {
-    throw Error('Ông chưa nhập link.');
-  }
+  if (!raw) throw Error('Ông chưa nhập link.');
 
   let url;
 
@@ -993,9 +948,10 @@ function parseLink(raw) {
 
     code = url.searchParams.get('code');
     type = url.searchParams.get('type');
+
   } else if (url.protocol === 'roblox:') {
     if (
-      url.hostname !== 'navigation' ||
+      url.hostname.toLowerCase() !== 'navigation' ||
       url.pathname.replace(/\/+$/, '') !== '/share_links'
     ) {
       throw Error('Deep Link Roblox không đúng cấu trúc.');
@@ -1003,6 +959,7 @@ function parseLink(raw) {
 
     code = url.searchParams.get('code');
     type = url.searchParams.get('type');
+
   } else {
     throw Error('Giao thức link không được hỗ trợ.');
   }
@@ -1019,48 +976,16 @@ function parseLink(raw) {
     throw Error('Mã Share Code không hợp lệ.');
   }
 
-  // Giữ nguyên cấu trúc Deep Link đang hoạt động.
-  const deepLink =
-    'roblox://navigation/share_links?code=' +
-    encodeURIComponent(code) +
-    '&type=' +
-    encodeURIComponent(type);
-
   return {
     code,
     type,
     original: raw,
-    deepLink
+    deepLink: makeDeepLink(code, type)
   };
 }
 
-/* Kiểm tra và hiển thị kết quả */
-function check() {
-  try {
-    const result = parseLink($('link').value);
-
-    current = result;
-    $('output').textContent = result.deepLink;
-
-    $('copy').disabled = false;
-    $('open').disabled = false;
-    $('save').disabled = false;
-
-    setStatus('✓ Chuyển đổi thành công! Share Code được giữ nguyên.', 'good');
-  } catch (error) {
-    current = null;
-    $('output').textContent = 'Chưa có dữ liệu';
-
-    ['copy', 'open', 'save'].forEach(id => {
-      $(id).disabled = true;
-    });
-
-    setStatus('✕ ' + error.message, 'error');
-  }
-}
-
-function reset() {
-  $('link').value = '';
+/* Current conversion */
+function invalidateCurrent(message = 'Link đã thay đổi. Hãy chuyển đổi lại.') {
   current = null;
   $('output').textContent = 'Chưa có dữ liệu';
 
@@ -1068,17 +993,87 @@ function reset() {
     $(id).disabled = true;
   });
 
-  setStatus('Đã xóa. Chờ link mới...');
+  setStatus(message);
 }
 
-$('check').onclick = check;
-$('clear').onclick = reset;
+function check() {
+  try {
+    const result = parseLink($('link').value);
 
-$('link').addEventListener('paste', () => {
-  setTimeout(check, 150);
+    current = result;
+    $('output').textContent = result.deepLink;
+
+    ['copy', 'open', 'save'].forEach(id => {
+      $(id).disabled = false;
+    });
+
+    setStatus('✓ Chuyển đổi thành công! Share Code được giữ nguyên.', 'good');
+  } catch (error) {
+    invalidateCurrent('✕ ' + error.message);
+    $('status').classList.add('error');
+  }
+}
+
+function reset() {
+  $('link').value = '';
+  $('serverName').value = '';
+  invalidateCurrent('Đã xóa. Chờ link mới...');
+}
+
+$('check').addEventListener('click', check);
+$('clear').addEventListener('click', reset);
+
+/* Không dùng kết quả cũ khi người dùng sửa link */
+$('link').addEventListener('input', () => {
+  if (current) {
+    invalidateCurrent('Link đã thay đổi. Hãy chuyển đổi lại.');
+  }
 });
 
-$('paste').onclick = async () => {
+$('link').addEventListener('paste', () => {
+  setTimeout(check, 120);
+});
+
+/* Clipboard */
+async function copyText(text) {
+  if (!text) {
+    toast('Không có nội dung để copy.');
+    return;
+  }
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      toast('✓ Đã copy vào clipboard!');
+      return;
+    }
+  } catch (error) {
+    console.warn('Clipboard API không khả dụng:', error);
+  }
+
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.left = '-9999px';
+    area.style.top = '0';
+
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, area.value.length);
+
+    const success = document.execCommand('copy');
+    area.remove();
+
+    toast(success ? '✓ Đã copy!' : 'Không thể copy tự động.');
+  } catch (error) {
+    console.warn('Copy thất bại:', error);
+    toast('Không thể copy tự động.');
+  }
+}
+
+$('paste').addEventListener('click', async () => {
   try {
     if (!navigator.clipboard || !navigator.clipboard.readText) {
       throw Error('Clipboard không khả dụng');
@@ -1087,93 +1082,43 @@ $('paste').onclick = async () => {
     $('link').value = await navigator.clipboard.readText();
     check();
   } catch {
-    setStatus('Không đọc được clipboard. Hãy dán thủ công nhé.', 'warn');
+    toast('Không đọc được clipboard. Hãy dán thủ công nhé.');
   }
-};
+});
 
-/* Sao chép */
-async function copyText(text) {
-  if (!text) {
-    toast('Không có nội dung để copy.');
-    return;
-  }
+$('copy').addEventListener('click', () => {
+  if (current) copyText(current.deepLink);
+});
 
-  try {
-    if (!navigator.clipboard || !navigator.clipboard.writeText) {
-      throw Error('Clipboard không khả dụng');
-    }
-
-    await navigator.clipboard.writeText(text);
-    toast('✓ Đã copy vào clipboard!');
-  } catch {
-    try {
-      const area = document.createElement('textarea');
-      area.value = text;
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-
-      document.body.append(area);
-      area.select();
-
-      const ok = document.execCommand('copy');
-      area.remove();
-
-      toast(ok ? '✓ Đã copy!' : 'Không thể copy tự động.');
-    } catch {
-      toast('Không thể copy tự động.');
-    }
-  }
-}
-
-$('copy').onclick = () => {
-  if (current) {
-    copyText(current.deepLink);
-  }
-};
-
-/* Tạo ID */
+/* IDs and stats */
 function makeId() {
   return Date.now().toString(36) + '-' +
     Math.random().toString(36).slice(2, 9);
 }
 
-/* Cập nhật số liệu */
 function updateStats() {
   $('totalSaved').textContent = servers.length;
-  $('totalOpened').textContent = stats.opened || 0;
+  $('totalOpened').textContent = stats.opened;
   $('totalFav').textContent = servers.filter(s => s.favorite).length;
   $('savedCount').textContent = servers.length + ' SERVER';
 }
 
-/* Lưu dữ liệu, không để lỗi giao diện chặn chức năng */
-function saveData() {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(servers));
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
-    localStorage.setItem(STATS_KEY, JSON.stringify(stats));
-  } catch (error) {
-    console.warn('VIPortal: Không thể lưu dữ liệu:', error);
-  }
-
-  try {
-    updateStats();
-    renderServers();
-    renderHistory();
-  } catch (error) {
-    console.warn('VIPortal: Lỗi cập nhật giao diện:', error);
-  }
-}
-
-/* Lưu server */
+/* Save server */
 function addServer() {
   if (!current) return;
-
-  const name = $('serverName').value.trim() || 'Server chưa đặt tên';
 
   if (servers.some(s => s.code === current.code)) {
     toast('Server này đã có trong kho rồi!');
     return;
   }
+
+  if (servers.length >= MAX_SERVERS) {
+    toast('Kho đã đạt giới hạn lưu server.');
+    return;
+  }
+
+  const name = $('serverName').value.trim().slice(0, 80) ||
+    'Server chưa đặt tên';
 
   servers.unshift({
     id: makeId(),
@@ -1187,14 +1132,14 @@ function addServer() {
     lastOpened: null
   });
 
-  saveData();
+  persistAll();
   $('serverName').value = '';
   toast('✓ Đã lưu server!');
 }
 
-$('save').onclick = addServer;
+$('save').addEventListener('click', addServer);
 
-/* Mở Roblox: lưu lịch sử là thao tác phụ */
+/* Launch */
 function launch(link, name, code) {
   if (!link) return;
 
@@ -1202,73 +1147,98 @@ function launch(link, name, code) {
 
   try {
     parsed = parseLink(link);
-  } catch {
+  } catch (error) {
     toast('Deep Link không hợp lệ!');
     return;
   }
 
   const targetLink = parsed.deepLink;
 
+  /* Lịch sử chỉ là lượt thử mở, không xác nhận Roblox đã vào server */
+  stats.opened = Math.min(
+    Number.MAX_SAFE_INTEGER,
+    (Number(stats.opened) || 0) + 1
+  );
+
+  history.unshift({
+    name: String(name || 'Server chưa đặt tên').slice(0, 80),
+    code: parsed.code,
+    time: Date.now()
+  });
+
+  history = history.slice(0, MAX_HISTORY);
+
+  const saved = servers.find(s => s.code === parsed.code);
+  if (saved) saved.lastOpened = Date.now();
+
+  /* Lưu là thao tác phụ, không chặn điều hướng */
   try {
-    stats.opened = (Number(stats.opened) || 0) + 1;
-
-    history.unshift({
-      name: name || 'Server chưa đặt tên',
-      code: code || parsed.code,
-      time: Date.now()
-    });
-
-    history = history.slice(0, 30);
-
-    const saved = servers.find(s => s.code === parsed.code);
-    if (saved) {
-      saved.lastOpened = Date.now();
-    }
-
     localStorage.setItem(KEY, JSON.stringify(servers));
     localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
     localStorage.setItem(STATS_KEY, JSON.stringify(stats));
   } catch (error) {
-    console.warn('VIPortal: Không lưu được lịch sử:', error);
+    console.warn('Không lưu được lịch sử:', error);
   }
 
-  // Giữ nguyên cơ chế điều hướng Deep Link.
+  updateStats();
+  renderHistory();
+
+  /* Giữ nguyên cơ chế Deep Link */
   window.location.href = targetLink;
 }
 
-$('open').onclick = () => {
+$('open').addEventListener('click', () => {
   if (current) {
     launch(current.deepLink, 'Server vừa kiểm tra', current.code);
   }
-};
+});
 
-/* Hiển thị kho server */
+/* DOM helpers */
+function createButton(label, fn, cls = '') {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn ' + cls;
+  button.textContent = label;
+  button.addEventListener('click', fn);
+  return button;
+}
+
+function showEmpty(root, icon, message) {
+  const empty = document.createElement('div');
+  empty.className = 'empty';
+
+  const symbol = document.createElement('div');
+  symbol.textContent = icon;
+
+  const text = document.createElement('span');
+  text.textContent = message;
+
+  empty.append(symbol, text);
+  root.append(empty);
+}
+
+/* Saved servers */
 function renderServers() {
   const query = $('search').value.toLowerCase().trim();
   const sort = $('sort').value;
 
-  let list = servers.filter(s =>
-    String(s.name || '').toLowerCase().includes(query) ||
-    String(s.code || '').toLowerCase().includes(query)
+  const list = servers.filter(server =>
+    String(server.name || '').toLowerCase().includes(query) ||
+    String(server.code || '').toLowerCase().includes(query)
   );
 
   if (sort === 'new') {
-    list.sort((a, b) => (b.created || 0) - (a.created || 0));
-  }
-
-  if (sort === 'old') {
-    list.sort((a, b) => (a.created || 0) - (b.created || 0));
-  }
-
-  if (sort === 'name') {
-    list.sort((a, b) =>
-      String(a.name || '').localeCompare(String(b.name || ''))
+    list.sort((a,b) => (b.created || 0) - (a.created || 0));
+  } else if (sort === 'old') {
+    list.sort((a,b) => (a.created || 0) - (b.created || 0));
+  } else if (sort === 'name') {
+    list.sort((a,b) =>
+      String(a.name).localeCompare(String(b.name), 'vi')
     );
-  }
-
-  if (sort === 'fav') {
-    list.sort((a, b) =>
-      Number(b.favorite) - Number(a.favorite)
+  } else if (sort === 'fav') {
+    list.sort((a,b) =>
+      Number(b.favorite) - Number(a.favorite) ||
+      (b.created || 0) - (a.created || 0)
     );
   }
 
@@ -1276,17 +1246,7 @@ function renderServers() {
   root.replaceChildren();
 
   if (!list.length) {
-    const empty = document.createElement('div');
-    empty.className = 'empty';
-
-    const icon = document.createElement('div');
-    icon.textContent = '📭';
-
-    const message = document.createElement('span');
-    message.textContent = 'Chưa tìm thấy server nào.';
-
-    empty.append(icon, message);
-    root.append(empty);
+    showEmpty(root, '📭', 'Chưa tìm thấy server nào.');
     return;
   }
 
@@ -1309,18 +1269,10 @@ function renderServers() {
 
     const meta = document.createElement('div');
     meta.className = 'server-meta';
-    meta.textContent = 'CODE: ' + String(server.code || '').slice(0, 8) + '…';
+    meta.textContent = 'CODE: ' + String(server.code).slice(0, 8) + '…';
 
     const actions = document.createElement('div');
     actions.className = 'server-actions';
-
-    function createButton(label, fn, cls = '') {
-      const button = document.createElement('button');
-      button.className = 'btn ' + cls;
-      button.textContent = label;
-      button.onclick = fn;
-      return button;
-    }
 
     actions.append(
       createButton('🚀 Mở server', () => {
@@ -1328,31 +1280,37 @@ function renderServers() {
       }, 'primary'),
 
       createButton('📋 Copy', () => {
-        copyText(server.link || '');
+        copyText(server.link);
       }),
 
       createButton(server.favorite ? '★ Đã thích' : '☆ Yêu thích', () => {
         server.favorite = !server.favorite;
-        saveData();
+        persistAll();
         toast(server.favorite ? 'Đã thêm yêu thích' : 'Đã bỏ yêu thích');
       }, 'gold'),
 
       createButton('✏️ Đổi tên', () => {
         const value = prompt('Tên mới:', server.name);
 
-        if (value && value.trim()) {
-          server.name = value.trim();
-          saveData();
-          toast('Đã đổi tên server');
+        if (value === null) return;
+
+        const name = value.trim().slice(0, 80);
+        if (!name) {
+          toast('Tên server không được để trống.');
+          return;
         }
+
+        server.name = name;
+        persistAll();
+        toast('Đã đổi tên server.');
       }),
 
       createButton('🗑 Xóa', () => {
-        if (confirm('Xóa ' + server.name + ' khỏi kho?')) {
-          servers = servers.filter(s => s.id !== server.id);
-          saveData();
-          toast('Đã xóa server');
-        }
+        if (!confirm('Xóa "' + server.name + '" khỏi kho?')) return;
+
+        servers = servers.filter(s => s.id !== server.id);
+        persistAll();
+        toast('Đã xóa server.');
       }, 'red')
     );
 
@@ -1361,23 +1319,13 @@ function renderServers() {
   });
 }
 
-/* Lịch sử */
+/* History */
 function renderHistory() {
   const root = $('historyList');
   root.replaceChildren();
 
   if (!history.length) {
-    const empty = document.createElement('div');
-    empty.className = 'empty';
-
-    const icon = document.createElement('div');
-    icon.textContent = '🕘';
-
-    const message = document.createElement('span');
-    message.textContent = 'Chưa có server nào được mở.';
-
-    empty.append(icon, message);
-    root.append(empty);
+    showEmpty(root, '🕘', 'Chưa có server nào được thử mở.');
     return;
   }
 
@@ -1389,149 +1337,256 @@ function renderHistory() {
     name.textContent = '🚀 ' + (item.name || 'Server');
 
     const time = document.createElement('span');
-
     const timestamp = Number(item.time);
-    time.textContent = Number.isFinite(timestamp) && timestamp > 0
-      ? new Date(timestamp).toLocaleString('vi-VN')
-      : '';
+
+    time.textContent =
+      Number.isFinite(timestamp) && timestamp > 0
+        ? new Date(timestamp).toLocaleString('vi-VN')
+        : '';
 
     row.append(name, time);
     root.append(row);
   });
 }
 
-$('search').oninput = renderServers;
-$('sort').onchange = renderServers;
+$('search').addEventListener('input', renderServers);
+$('sort').addEventListener('change', renderServers);
 
-/* Xóa lịch sử */
-$('clearHistory').onclick = () => {
-  if (confirm('Xóa toàn bộ lịch sử mở server?')) {
-    history = [];
-    saveData();
-    toast('Đã xóa lịch sử');
+/* Clear history */
+$('clearHistory').addEventListener('click', () => {
+  if (!history.length) {
+    toast('Lịch sử đang trống.');
+    return;
   }
-};
 
-/* Xuất bản sao */
-$('export').onclick = () => {
+  if (!confirm('Xóa toàn bộ lịch sử mở server?')) return;
+
+  history = [];
+  persistAll();
+  toast('Đã xóa lịch sử.');
+});
+
+/* Export backup */
+$('export').addEventListener('click', () => {
   const backup = {
     app: 'VIPortal',
-    version: 2,
+    version: 2.2,
     exportedAt: new Date().toISOString(),
     servers,
     history,
     stats
   };
 
+  let url = null;
+
   try {
     const blob = new Blob(
       [JSON.stringify(backup, null, 2)],
-      { type: 'application/json' }
+      { type:'application/json' }
     );
 
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
+    url = URL.createObjectURL(blob);
 
+    const a = document.createElement('a');
     a.href = url;
     a.download = 'VIPortal-Backup.json';
-    document.body.append(a);
+    document.body.appendChild(a);
     a.click();
     a.remove();
 
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast('Đã tạo bản sao lưu');
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast('Đã tạo bản sao lưu.');
   } catch (error) {
-    toast('Không thể xuất bản sao lưu.');
+    if (url) URL.revokeObjectURL(url);
     console.warn(error);
+    toast('Không thể xuất bản sao lưu.');
   }
-};
+});
 
-/* Nhập bản sao */
-$('importBtn').onclick = () => {
+/* Import backup */
+$('importBtn').addEventListener('click', () => {
   $('importFile').click();
-};
+});
 
-$('importFile').onchange = async event => {
-  const file = event.target.files[0];
+$('importFile').addEventListener('change', async event => {
+  const file = event.target.files && event.target.files[0];
   if (!file) return;
 
   try {
+    if (file.size > MAX_BACKUP_SIZE) {
+      throw Error('File backup vượt quá giới hạn 5 MB.');
+    }
+
     const data = JSON.parse(await file.text());
 
-    if (!data || !Array.isArray(data.servers)) {
+    if (!data || typeof data !== 'object' || !Array.isArray(data.servers)) {
       throw Error('File sao lưu không đúng định dạng.');
     }
 
     if (!confirm(
       'Nhập ' + data.servers.length +
-      ' server? Server trùng code sẽ được bỏ qua.'
+      ' server? Dữ liệu mới sẽ được gộp, server trùng code bị bỏ qua.'
     )) {
       return;
     }
 
     const existing = new Set(servers.map(s => s.code));
     let added = 0;
+    let skipped = 0;
 
-    data.servers.forEach(s => {
-      if (!s || typeof s.link !== 'string') return;
-
-      let parsed;
-
-      try {
-        parsed = parseLink(s.link);
-      } catch {
-        return;
+    for (const item of data.servers) {
+      if (!item || typeof item !== 'object') {
+        skipped++;
+        continue;
       }
 
-      if (existing.has(parsed.code)) return;
+      let parsed = null;
+
+      try {
+        parsed = parseLink(item.link);
+      } catch {
+        /* Thử khôi phục từ code/type của backup cũ */
+        const code = String(item.code || '');
+        const type = String(item.type || '');
+
+        if (
+          code.length > 0 &&
+          code.length <= 512 &&
+          /^[a-zA-Z0-9_-]+$/.test(code) &&
+          type.toLowerCase() === 'server'
+        ) {
+          parsed = {
+            code,
+            type,
+            deepLink: makeDeepLink(code, type)
+          };
+        }
+      }
+
+      if (!parsed || existing.has(parsed.code)) {
+        skipped++;
+        continue;
+      }
+
+      if (servers.length >= MAX_SERVERS) {
+        skipped++;
+        continue;
+      }
 
       servers.push({
         id: makeId(),
-        name: String(s.name || 'Server đã nhập'),
+        name: String(item.name || 'Server đã nhập').slice(0, 80),
         code: parsed.code,
         type: parsed.type,
         link: parsed.deepLink,
-        original: String(s.original || ''),
-        favorite: !!s.favorite,
-        created: Date.now(),
-        lastOpened: null
+        original: String(item.original || '').slice(0, 2048),
+        favorite: item.favorite === true,
+        created: Number(item.created) > 0
+          ? Number(item.created)
+          : Date.now(),
+        lastOpened: Number(item.lastOpened) > 0
+          ? Number(item.lastOpened)
+          : null
       });
 
       existing.add(parsed.code);
       added++;
-    });
+    }
 
-    saveData();
-    toast('Đã nhập ' + added + ' server mới!');
+    /* Gộp lịch sử backup, không ghi đè lịch sử hiện tại */
+    if (Array.isArray(data.history)) {
+      const combined = [...history];
+
+      for (const item of data.history) {
+        if (!item || typeof item !== 'object') continue;
+
+        const timestamp = Number(item.time);
+        if (!Number.isFinite(timestamp) || timestamp <= 0) continue;
+
+        combined.push({
+          name: String(item.name || 'Server').slice(0, 80),
+          code: String(item.code || '').slice(0, 512),
+          time: timestamp
+        });
+      }
+
+      combined.sort((a,b) => b.time - a.time);
+      history = combined.slice(0, MAX_HISTORY);
+    }
+
+    /* Không cộng dồn thống kê để tránh nhân đôi khi nhập lại backup */
+    if (data.stats && Number.isFinite(Number(data.stats.opened))) {
+      stats.opened = Math.max(
+        stats.opened,
+        Math.max(0, Number(data.stats.opened))
+      );
+    }
+
+    persistAll();
+    toast('Đã nhập ' + added + ' server. Bỏ qua ' + skipped + ' mục.');
   } catch (error) {
     alert(error.message || 'Không thể đọc file sao lưu.');
   } finally {
     event.target.value = '';
   }
-};
+});
 
-/* Chuyển tab */
+/* Tabs */
 document.querySelectorAll('[data-tab]').forEach(button => {
-  button.onclick = () => {
-    document.querySelectorAll('[data-tab]').forEach(b => {
-      b.classList.toggle('active', b === button);
+  button.addEventListener('click', () => {
+    document.querySelectorAll('[data-tab]').forEach(item => {
+      item.classList.toggle('active', item === button);
     });
 
     document.querySelectorAll('.view').forEach(view => {
       view.classList.toggle('active', view.id === button.dataset.tab);
     });
-  };
+  });
 });
 
-/* Đọc dữ liệu đã lưu */
-function readStored(key, fallback) {
+/* Normalize existing data without deleting original storage */
+function normalizeServer(item) {
+  if (!item || typeof item !== 'object') return null;
+
+  let parsed = null;
+
   try {
-    const value = localStorage.getItem(key);
-    return value ? JSON.parse(value) : fallback;
-  } catch (error) {
-    console.warn('VIPortal: Không đọc được dữ liệu ' + key, error);
-    return fallback;
+    parsed = parseLink(item.link);
+  } catch {
+    const code = String(item.code || '');
+    const type = String(item.type || '');
+
+    if (
+      code.length > 0 &&
+      code.length <= 512 &&
+      /^[a-zA-Z0-9_-]+$/.test(code) &&
+      type.toLowerCase() === 'server'
+    ) {
+      parsed = {
+        code,
+        type,
+        deepLink: makeDeepLink(code, type)
+      };
+    }
   }
+
+  if (!parsed) return null;
+
+  return {
+    id: String(item.id || makeId()),
+    name: String(item.name || 'Server chưa đặt tên').slice(0, 80),
+    code: parsed.code,
+    type: parsed.type,
+    link: parsed.deepLink,
+    original: String(item.original || '').slice(0, 2048),
+    favorite: item.favorite === true,
+    created: Number(item.created) > 0
+      ? Number(item.created)
+      : Date.now(),
+    lastOpened: Number(item.lastOpened) > 0
+      ? Number(item.lastOpened)
+      : null
+  };
 }
 
 function load() {
@@ -1541,33 +1596,37 @@ function load() {
 
   servers = Array.isArray(savedServers)
     ? savedServers
-        .filter(s =>
-          s &&
-          typeof s === 'object' &&
-          typeof s.code === 'string' &&
-          typeof s.link === 'string'
-        )
-        .map(s => ({
-          id: String(s.id || makeId()),
-          name: String(s.name || 'Server chưa đặt tên'),
-          code: s.code,
-          type: String(s.type || 'Server'),
-          link: s.link,
-          original: String(s.original || ''),
-          favorite: s.favorite === true,
-          created: Number(s.created) || Date.now(),
-          lastOpened: Number(s.lastOpened) || null
-        }))
+        .map(normalizeServer)
+        .filter(Boolean)
+        .slice(0, MAX_SERVERS)
     : [];
+
+  /* Loại server trùng code nếu dữ liệu cũ có bản ghi trùng */
+  const seen = new Set();
+  servers = servers.filter(server => {
+    if (seen.has(server.code)) return false;
+    seen.add(server.code);
+    return true;
+  });
 
   history = Array.isArray(savedHistory)
     ? savedHistory
         .filter(item => item && typeof item === 'object')
-        .slice(0, 30)
+        .map(item => ({
+          name: String(item.name || 'Server').slice(0, 80),
+          code: String(item.code || '').slice(0, 512),
+          time: Number(item.time) || 0
+        }))
+        .filter(item => item.time > 0)
+        .sort((a,b) => b.time - a.time)
+        .slice(0, MAX_HISTORY)
     : [];
 
   stats = {
-    opened: Math.max(0, Number(savedStats && savedStats.opened) || 0)
+    opened: Math.max(
+      0,
+      Math.floor(Number(savedStats && savedStats.opened) || 0)
+    )
   };
 
   updateStats();

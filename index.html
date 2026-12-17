@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi" data-theme="dark">
 <head>
@@ -6,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101318">
 <meta name="color-scheme" content="dark">
-<title>VIPortal 2.2 — Roblox VIP Launcher</title>
+<title>VIPortal 2.3 — Roblox VIP Launcher</title>
 
 <script>
 try {
@@ -19,7 +18,7 @@ try {
 
 <style>
 :root {
-  color-scheme: dark;
+  color-scheme:dark;
   --bg:#101318;
   --surface:#191e25;
   --surface2:#151a20;
@@ -436,15 +435,25 @@ textarea:focus,input:focus,select:focus {
 }
 
 .toolbar {
-  display:flex;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 145px;
   gap:8px;
   margin:12px 0;
 }
 
-.toolbar input { flex:1; }
-
 .toolbar select {
-  width:125px;
+  padding:0 8px;
+  font-size:11px;
+}
+
+.filter-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 145px;
+  gap:8px;
+  margin-bottom:12px;
+}
+
+.filter-row select {
   padding:0 8px;
   font-size:11px;
 }
@@ -485,6 +494,31 @@ textarea:focus,input:focus,select:focus {
   margin-top:7px;
   color:var(--muted);
   font-size:10px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
+.server-note {
+  margin-top:8px;
+  padding:9px 10px;
+  border-radius:8px;
+  background:var(--surface);
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.group-tag {
+  display:inline-block;
+  margin:8px 5px 0 0;
+  padding:4px 8px;
+  border-radius:6px;
+  background:var(--accentSoft);
+  color:var(--accent);
+  font-size:9px;
+  font-weight:750;
 }
 
 .server-actions {
@@ -552,7 +586,7 @@ hr {
 
 .toast {
   position:fixed;
-  z-index:20;
+  z-index:50;
   left:50%;
   bottom:20px;
   width:max-content;
@@ -574,6 +608,73 @@ hr {
 .toast.show {
   transform:translate(-50%,0);
   opacity:1;
+}
+
+/* Modal */
+.modal-backdrop {
+  position:fixed;
+  z-index:40;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background:rgba(0,0,0,.58);
+}
+
+.modal-backdrop.show { display:flex; }
+
+.modal {
+  width:min(440px,100%);
+  max-height:90vh;
+  overflow:auto;
+  padding:19px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:15px;
+  box-shadow:var(--shadow);
+}
+
+.modal h2 {
+  margin:0 0 16px;
+  font-size:16px;
+}
+
+.modal-field { margin-bottom:13px; }
+
+.modal-field textarea {
+  min-height:85px;
+}
+
+.modal-actions {
+  display:flex;
+  gap:8px;
+  margin-top:17px;
+}
+
+.modal-actions .btn { flex:1; }
+
+.preview-box {
+  max-height:220px;
+  overflow:auto;
+  margin-top:12px;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface2);
+  font-size:11px;
+  line-height:1.8;
+}
+
+.preview-box div {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.preview-box span:last-child {
+  color:var(--muted);
+  text-align:right;
 }
 
 @media(max-width:650px) {
@@ -606,7 +707,9 @@ hr {
     padding:11px 4px;
     font-size:10px;
   }
-  .toolbar select { width:108px; }
+  .toolbar,.filter-row {
+    grid-template-columns:minmax(0,1fr) 112px;
+  }
   .btn { padding:9px 10px; }
 }
 
@@ -633,7 +736,7 @@ hr {
   </div>
 
   <div class="header-right">
-    <div class="version">VERSION 2.2 · STABILITY</div>
+    <div class="version">VERSION 2.3 · SERVER MANAGER</div>
     <div class="theme-picker" role="group" aria-label="Chọn giao diện">
       <button type="button" data-theme-choice="light">☀ Sáng</button>
       <button type="button" data-theme-choice="dark">☾ Tối</button>
@@ -745,12 +848,25 @@ hr {
     </div>
 
     <div class="toolbar">
-      <input id="search" placeholder="🔎 Tìm theo tên hoặc code...">
+      <input id="search" placeholder="🔎 Tìm tên, code, nhóm, ghi chú...">
       <select id="sort">
         <option value="new">Mới nhất</option>
         <option value="old">Cũ nhất</option>
         <option value="name">Tên A-Z</option>
         <option value="fav">Yêu thích</option>
+        <option value="opened">Mở gần đây</option>
+        <option value="openedOld">Lâu chưa mở</option>
+      </select>
+    </div>
+
+    <div class="filter-row">
+      <select id="groupFilter">
+        <option value="">Tất cả nhóm</option>
+      </select>
+      <select id="favoriteFilter">
+        <option value="all">Tất cả server</option>
+        <option value="fav">Yêu thích</option>
+        <option value="normal">Chưa yêu thích</option>
       </select>
     </div>
 
@@ -771,7 +887,7 @@ hr {
 
     <div class="info">
       Dữ liệu lưu trên trình duyệt của thiết bị này. Xuất bản sao để chuyển sang điện thoại khác.
-      Khi nhập backup, server và lịch sử sẽ được gộp vào dữ liệu hiện tại.
+      Khi nhập backup, server và lịch sử sẽ được gộp vào dữ liệu hiện tại. Các server trùng Share Code sẽ được bỏ qua.
     </div>
   </div>
 </section>
@@ -787,10 +903,51 @@ hr {
 </section>
 
 <div class="footer">
-  VIPortal 2.2 · Community project<br>
+  VIPortal 2.3 · Community project<br>
   Không liên kết chính thức với Roblox.<br>
   Không yêu cầu tài khoản hoặc mật khẩu Roblox.
 </div>
+</div>
+
+<!-- Edit server modal -->
+<div class="modal-backdrop" id="editBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <h2 id="editTitle">✏️ Chỉnh sửa server</h2>
+
+    <div class="modal-field">
+      <label class="label" for="editName">TÊN SERVER</label>
+      <input id="editName" maxlength="80" placeholder="Tên server">
+    </div>
+
+    <div class="modal-field">
+      <label class="label" for="editGroup">NHÓM SERVER</label>
+      <input id="editGroup" maxlength="40" list="groupSuggestions" placeholder="Ví dụ: Bạn bè, Clan, Game...">
+      <datalist id="groupSuggestions"></datalist>
+    </div>
+
+    <div class="modal-field">
+      <label class="label" for="editNote">GHI CHÚ</label>
+      <textarea id="editNote" maxlength="500" placeholder="Ghi chú riêng cho server này..."></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn" id="cancelEdit">Hủy</button>
+      <button class="btn primary" id="saveEdit">Lưu thay đổi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Import preview modal -->
+<div class="modal-backdrop" id="importBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <h2 id="importTitle">⬆ Xem trước bản sao lưu</h2>
+    <div class="info" id="importSummary">Đang kiểm tra file...</div>
+    <div class="preview-box" id="importPreview"></div>
+    <div class="modal-actions">
+      <button class="btn" id="cancelImport">Hủy</button>
+      <button class="btn primary" id="confirmImport">Nhập dữ liệu</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -814,6 +971,8 @@ let servers = [];
 let history = [];
 let stats = { opened: 0 };
 let toastTimer = null;
+let editingServerId = null;
+let pendingImport = null;
 
 /* Theme */
 function applyTheme(theme, persist = false) {
@@ -901,6 +1060,7 @@ function persistAll() {
   updateStats();
   renderServers();
   renderHistory();
+  renderGroupOptions();
 
   if (results.some(result => !result)) {
     toast('Một phần dữ liệu chưa lưu được. Hãy xuất backup!');
@@ -1128,6 +1288,8 @@ function addServer() {
     link: current.deepLink,
     original: current.original,
     favorite: false,
+    group: '',
+    note: '',
     created: Date.now(),
     lastOpened: null
   });
@@ -1182,6 +1344,7 @@ function launch(link, name, code) {
 
   updateStats();
   renderHistory();
+  renderServers();
 
   /* Giữ nguyên cơ chế Deep Link */
   window.location.href = targetLink;
@@ -1217,15 +1380,125 @@ function showEmpty(root, icon, message) {
   root.append(empty);
 }
 
+/* Groups */
+function getGroups() {
+  const groups = new Set();
+
+  servers.forEach(server => {
+    const group = String(server.group || '').trim();
+    if (group) groups.add(group);
+  });
+
+  return [...groups].sort((a,b) => a.localeCompare(b, 'vi'));
+}
+
+function renderGroupOptions() {
+  const groups = getGroups();
+  const filter = $('groupFilter');
+  const previous = filter.value;
+
+  filter.replaceChildren();
+
+  const allOption = document.createElement('option');
+  allOption.value = '';
+  allOption.textContent = 'Tất cả nhóm';
+  filter.append(allOption);
+
+  groups.forEach(group => {
+    const option = document.createElement('option');
+    option.value = group;
+    option.textContent = group;
+    filter.append(option);
+  });
+
+  if (groups.includes(previous)) {
+    filter.value = previous;
+  }
+
+  const suggestions = $('groupSuggestions');
+  suggestions.replaceChildren();
+
+  groups.forEach(group => {
+    const option = document.createElement('option');
+    option.value = group;
+    suggestions.append(option);
+  });
+}
+
+/* Edit server */
+function openEdit(server) {
+  editingServerId = server.id;
+
+  $('editName').value = server.name || '';
+  $('editGroup').value = server.group || '';
+  $('editNote').value = server.note || '';
+
+  $('editBackdrop').classList.add('show');
+  $('editName').focus();
+}
+
+function closeEdit() {
+  editingServerId = null;
+  $('editBackdrop').classList.remove('show');
+}
+
+$('cancelEdit').addEventListener('click', closeEdit);
+
+$('editBackdrop').addEventListener('click', event => {
+  if (event.target === $('editBackdrop')) closeEdit();
+});
+
+$('saveEdit').addEventListener('click', () => {
+  const server = servers.find(s => s.id === editingServerId);
+  if (!server) {
+    closeEdit();
+    return;
+  }
+
+  const name = $('editName').value.trim().slice(0, 80);
+  const group = $('editGroup').value.trim().slice(0, 40);
+  const note = $('editNote').value.trim().slice(0, 500);
+
+  if (!name) {
+    toast('Tên server không được để trống.');
+    $('editName').focus();
+    return;
+  }
+
+  server.name = name;
+  server.group = group;
+  server.note = note;
+
+  closeEdit();
+  persistAll();
+  toast('Đã cập nhật server.');
+});
+
 /* Saved servers */
 function renderServers() {
   const query = $('search').value.toLowerCase().trim();
   const sort = $('sort').value;
+  const groupFilter = $('groupFilter').value;
+  const favoriteFilter = $('favoriteFilter').value;
 
-  const list = servers.filter(server =>
-    String(server.name || '').toLowerCase().includes(query) ||
-    String(server.code || '').toLowerCase().includes(query)
-  );
+  const list = servers.filter(server => {
+    const searchable = [
+      server.name,
+      server.code,
+      server.group,
+      server.note
+    ].map(value => String(value || '').toLowerCase()).join(' ');
+
+    const matchesSearch = !query || searchable.includes(query);
+    const matchesGroup = !groupFilter || (server.group || '') === groupFilter;
+
+    const matchesFavorite =
+      favoriteFilter === 'all' ||
+      (favoriteFilter === 'fav' && server.favorite) ||
+      (favoriteFilter === 'normal' && !server.favorite);
+
+    return matchesSearch && matchesGroup && matchesFavorite;
+  });
 
   if (sort === 'new') {
     list.sort((a,b) => (b.created || 0) - (a.created || 0));
@@ -1233,12 +1506,20 @@ function renderServers() {
     list.sort((a,b) => (a.created || 0) - (b.created || 0));
   } else if (sort === 'name') {
     list.sort((a,b) =>
-      String(a.name).localeCompare(String(b.name), 'vi')
+      String(a.name || '').localeCompare(String(b.name || ''), 'vi')
     );
   } else if (sort === 'fav') {
     list.sort((a,b) =>
       Number(b.favorite) - Number(a.favorite) ||
       (b.created || 0) - (a.created || 0)
+    );
+  } else if (sort === 'opened') {
+    list.sort((a,b) =>
+      (b.lastOpened || 0) - (a.lastOpened || 0)
+    );
+  } else if (sort === 'openedOld') {
+    list.sort((a,b) =>
+      (a.lastOpened || 0) - (b.lastOpened || 0)
     );
   }
 
@@ -1263,13 +1544,44 @@ function renderServers() {
 
     const badge = document.createElement('span');
     badge.className = 'server-badge';
-    badge.textContent = 'VIP SERVER';
+    badge.textContent = server.favorite ? '★ YÊU THÍCH' : 'VIP SERVER';
 
     head.append(name, badge);
 
     const meta = document.createElement('div');
     meta.className = 'server-meta';
-    meta.textContent = 'CODE: ' + String(server.code).slice(0, 8) + '…';
+
+    const codeLine = document.createElement('div');
+    codeLine.textContent = 'CODE: ' + String(server.code || '').slice(0, 8) + '…';
+
+    const createdLine = document.createElement('div');
+    createdLine.textContent = 'Đã lưu: ' +
+      (Number(server.created) > 0
+        ? new Date(server.created).toLocaleDateString('vi-VN')
+        : 'Không rõ');
+
+    const openedLine = document.createElement('div');
+    openedLine.textContent = server.lastOpened
+      ? 'Mở gần nhất: ' + new Date(server.lastOpened).toLocaleString('vi-VN')
+      : 'Chưa có lượt mở';
+
+    meta.append(codeLine, createdLine, openedLine);
+
+    card.append(head, meta);
+
+    if (server.group) {
+      const group = document.createElement('span');
+      group.className = 'group-tag';
+      group.textContent = '📁 ' + server.group;
+      card.append(group);
+    }
+
+    if (server.note) {
+      const note = document.createElement('div');
+      note.className = 'server-note';
+      note.textContent = '📝 ' + server.note;
+      card.append(note);
+    }
 
     const actions = document.createElement('div');
     actions.className = 'server-actions';
@@ -1289,20 +1601,8 @@ function renderServers() {
         toast(server.favorite ? 'Đã thêm yêu thích' : 'Đã bỏ yêu thích');
       }, 'gold'),
 
-      createButton('✏️ Đổi tên', () => {
-        const value = prompt('Tên mới:', server.name);
-
-        if (value === null) return;
-
-        const name = value.trim().slice(0, 80);
-        if (!name) {
-          toast('Tên server không được để trống.');
-          return;
-        }
-
-        server.name = name;
-        persistAll();
-        toast('Đã đổi tên server.');
+      createButton('✏️ Chỉnh sửa', () => {
+        openEdit(server);
       }),
 
       createButton('🗑 Xóa', () => {
@@ -1314,7 +1614,7 @@ function renderServers() {
       }, 'red')
     );
 
-    card.append(head, meta, actions);
+    card.append(actions);
     root.append(card);
   });
 }
@@ -1351,6 +1651,8 @@ function renderHistory() {
 
 $('search').addEventListener('input', renderServers);
 $('sort').addEventListener('change', renderServers);
+$('groupFilter').addEventListener('change', renderServers);
+$('favoriteFilter').addEventListener('change', renderServers);
 
 /* Clear history */
 $('clearHistory').addEventListener('click', () => {
@@ -1370,7 +1672,7 @@ $('clearHistory').addEventListener('click', () => {
 $('export').addEventListener('click', () => {
   const backup = {
     app: 'VIPortal',
-    version: 2.2,
+    version: 2.3,
     exportedAt: new Date().toISOString(),
     servers,
     history,
@@ -1389,7 +1691,7 @@ $('export').addEventListener('click', () => {
 
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'VIPortal-Backup.json';
+    a.download = 'VIPortal-Backup-v2.3.json';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1403,7 +1705,194 @@ $('export').addEventListener('click', () => {
   }
 });
 
-/* Import backup */
+/* Import backup preview */
+function validateBackupServer(item) {
+  if (!item || typeof item !== 'object') return null;
+
+  let parsed = null;
+
+  try {
+    parsed = parseLink(item.link);
+  } catch {
+    const code = String(item.code || '');
+    const type = String(item.type || '');
+
+    if (
+      code.length > 0 &&
+      code.length <= 512 &&
+      /^[a-zA-Z0-9_-]+$/.test(code) &&
+      type.toLowerCase() === 'server'
+    ) {
+      parsed = {
+        code,
+        type,
+        deepLink: makeDeepLink(code, type)
+      };
+    }
+  }
+
+  if (!parsed) return null;
+
+  return {
+    id: makeId(),
+    name: String(item.name || 'Server đã nhập').slice(0, 80),
+    code: parsed.code,
+    type: parsed.type,
+    link: parsed.deepLink,
+    original: String(item.original || '').slice(0, 2048),
+    favorite: item.favorite === true,
+    group: String(item.group || '').slice(0, 40),
+    note: String(item.note || '').slice(0, 500),
+    created: Number(item.created) > 0
+      ? Number(item.created)
+      : Date.now(),
+    lastOpened: Number(item.lastOpened) > 0
+      ? Number(item.lastOpened)
+      : null
+  };
+}
+
+function prepareImport(data) {
+  const existing = new Set(servers.map(s => s.code));
+  const incoming = new Set();
+
+  const valid = [];
+  let invalid = 0;
+  let duplicate = 0;
+  let limitSkipped = 0;
+
+  for (const item of data.servers) {
+    const server = validateBackupServer(item);
+
+    if (!server) {
+      invalid++;
+      continue;
+    }
+
+    if (existing.has(server.code) || incoming.has(server.code)) {
+      duplicate++;
+      continue;
+    }
+
+    if (servers.length + valid.length >= MAX_SERVERS) {
+      limitSkipped++;
+      continue;
+    }
+
+    incoming.add(server.code);
+    valid.push(server);
+  }
+
+  const historyItems = Array.isArray(data.history)
+    ? data.history
+        .filter(item => item && typeof item === 'object')
+        .map(item => ({
+          name: String(item.name || 'Server').slice(0, 80),
+          code: String(item.code || '').slice(0, 512),
+          time: Number(item.time) || 0
+        }))
+        .filter(item => Number.isFinite(item.time) && item.time > 0)
+    : [];
+
+  return {
+    servers: valid,
+    history: historyItems,
+    stats: data.stats,
+    invalid,
+    duplicate,
+    limitSkipped,
+    sourceCount: data.servers.length
+  };
+}
+
+function showImportPreview(prepared) {
+  pendingImport = prepared;
+
+  $('importSummary').textContent =
+    'File có ' + prepared.sourceCount + ' server. ' +
+    'Có thể nhập ' + prepared.servers.length +
+    ' server hợp lệ.';
+
+  const root = $('importPreview');
+  root.replaceChildren();
+
+  const rows = [
+    ['Server hợp lệ', prepared.servers.length],
+    ['Trùng Share Code', prepared.duplicate],
+    ['Không hợp lệ', prepared.invalid],
+    ['Vượt giới hạn kho', prepared.limitSkipped],
+    ['Lịch sử trong backup', prepared.history.length]
+  ];
+
+  rows.forEach(([label, value]) => {
+    const row = document.createElement('div');
+    const left = document.createElement('span');
+    const right = document.createElement('span');
+
+    left.textContent = label;
+    right.textContent = value;
+
+    row.append(left, right);
+    root.append(row);
+  });
+
+  $('confirmImport').disabled =
+    prepared.servers.length === 0 &&
+    prepared.history.length === 0 &&
+    !(prepared.stats && Number.isFinite(Number(prepared.stats.opened)));
+
+  $('importBackdrop').classList.add('show');
+}
+
+function closeImportPreview() {
+  pendingImport = null;
+  $('importBackdrop').classList.remove('show');
+  $('confirmImport').disabled = false;
+}
+
+$('cancelImport').addEventListener('click', closeImportPreview);
+
+$('importBackdrop').addEventListener('click', event => {
+  if (event.target === $('importBackdrop')) {
+    closeImportPreview();
+  }
+});
+
+$('confirmImport').addEventListener('click', () => {
+  if (!pendingImport) return;
+
+  const prepared = pendingImport;
+
+  servers.push(...prepared.servers);
+
+  if (prepared.history.length) {
+    const combined = [...history, ...prepared.history];
+    combined.sort((a,b) => b.time - a.time);
+    history = combined.slice(0, MAX_HISTORY);
+  }
+
+  /* Không cộng dồn thống kê để tránh nhân đôi khi nhập lại backup */
+  if (
+    prepared.stats &&
+    Number.isFinite(Number(prepared.stats.opened))
+  ) {
+    stats.opened = Math.max(
+      stats.opened,
+      Math.max(0, Math.floor(Number(prepared.stats.opened)))
+    );
+  }
+
+  closeImportPreview();
+  persistAll();
+
+  toast(
+    'Đã nhập ' + prepared.servers.length +
+    ' server. Bỏ qua ' +
+    (prepared.duplicate + prepared.invalid + prepared.limitSkipped) +
+    ' mục.'
+  );
+});
+
 $('importBtn').addEventListener('click', () => {
   $('importFile').click();
 });
@@ -1419,111 +1908,17 @@ $('importFile').addEventListener('change', async event => {
 
     const data = JSON.parse(await file.text());
 
-    if (!data || typeof data !== 'object' || !Array.isArray(data.servers)) {
+    if (
+      !data ||
+      typeof data !== 'object' ||
+      !Array.isArray(data.servers)
+    ) {
       throw Error('File sao lưu không đúng định dạng.');
     }
 
-    if (!confirm(
-      'Nhập ' + data.servers.length +
-      ' server? Dữ liệu mới sẽ được gộp, server trùng code bị bỏ qua.'
-    )) {
-      return;
-    }
+    const prepared = prepareImport(data);
+    showImportPreview(prepared);
 
-    const existing = new Set(servers.map(s => s.code));
-    let added = 0;
-    let skipped = 0;
-
-    for (const item of data.servers) {
-      if (!item || typeof item !== 'object') {
-        skipped++;
-        continue;
-      }
-
-      let parsed = null;
-
-      try {
-        parsed = parseLink(item.link);
-      } catch {
-        /* Thử khôi phục từ code/type của backup cũ */
-        const code = String(item.code || '');
-        const type = String(item.type || '');
-
-        if (
-          code.length > 0 &&
-          code.length <= 512 &&
-          /^[a-zA-Z0-9_-]+$/.test(code) &&
-          type.toLowerCase() === 'server'
-        ) {
-          parsed = {
-            code,
-            type,
-            deepLink: makeDeepLink(code, type)
-          };
-        }
-      }
-
-      if (!parsed || existing.has(parsed.code)) {
-        skipped++;
-        continue;
-      }
-
-      if (servers.length >= MAX_SERVERS) {
-        skipped++;
-        continue;
-      }
-
-      servers.push({
-        id: makeId(),
-        name: String(item.name || 'Server đã nhập').slice(0, 80),
-        code: parsed.code,
-        type: parsed.type,
-        link: parsed.deepLink,
-        original: String(item.original || '').slice(0, 2048),
-        favorite: item.favorite === true,
-        created: Number(item.created) > 0
-          ? Number(item.created)
-          : Date.now(),
-        lastOpened: Number(item.lastOpened) > 0
-          ? Number(item.lastOpened)
-          : null
-      });
-
-      existing.add(parsed.code);
-      added++;
-    }
-
-    /* Gộp lịch sử backup, không ghi đè lịch sử hiện tại */
-    if (Array.isArray(data.history)) {
-      const combined = [...history];
-
-      for (const item of data.history) {
-        if (!item || typeof item !== 'object') continue;
-
-        const timestamp = Number(item.time);
-        if (!Number.isFinite(timestamp) || timestamp <= 0) continue;
-
-        combined.push({
-          name: String(item.name || 'Server').slice(0, 80),
-          code: String(item.code || '').slice(0, 512),
-          time: timestamp
-        });
-      }
-
-      combined.sort((a,b) => b.time - a.time);
-      history = combined.slice(0, MAX_HISTORY);
-    }
-
-    /* Không cộng dồn thống kê để tránh nhân đôi khi nhập lại backup */
-    if (data.stats && Number.isFinite(Number(data.stats.opened))) {
-      stats.opened = Math.max(
-        stats.opened,
-        Math.max(0, Number(data.stats.opened))
-      );
-    }
-
-    persistAll();
-    toast('Đã nhập ' + added + ' server. Bỏ qua ' + skipped + ' mục.');
   } catch (error) {
     alert(error.message || 'Không thể đọc file sao lưu.');
   } finally {
@@ -1580,6 +1975,11 @@ function normalizeServer(item) {
     link: parsed.deepLink,
     original: String(item.original || '').slice(0, 2048),
     favorite: item.favorite === true,
+
+    /* Trường mới của V2.3; dữ liệu V2.2 tự có giá trị mặc định */
+    group: String(item.group || '').slice(0, 40),
+    note: String(item.note || '').slice(0, 500),
+
     created: Number(item.created) > 0
       ? Number(item.created)
       : Date.now(),
@@ -1603,6 +2003,7 @@ function load() {
 
   /* Loại server trùng code nếu dữ liệu cũ có bản ghi trùng */
   const seen = new Set();
+
   servers = servers.filter(server => {
     if (seen.has(server.code)) return false;
     seen.add(server.code);
@@ -1630,6 +2031,7 @@ function load() {
   };
 
   updateStats();
+  renderGroupOptions();
   renderServers();
   renderHistory();
 }

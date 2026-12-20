@@ -1300,10 +1300,13 @@ const ACCENT_PALETTES = {
   }
 };
 
+let currentAccent = 'blue';
+
 function applyAccent(color, persist = false) {
   if (!Object.prototype.hasOwnProperty.call(ACCENT_PALETTES, color)) {
     color = 'blue';
   }
+  currentAccent = color;
 
   const mode = document.documentElement.dataset.theme === 'light'
     ? 'light'
@@ -1330,6 +1333,10 @@ function applyAccent(color, persist = false) {
 
 $('accentColor').addEventListener('change', event => {
   applyAccent(event.target.value, true);
+});
+
+document.querySelectorAll('[data-theme-choice]').forEach(button => {
+  button.addEventListener('click', () => applyAccent(currentAccent));
 });
 
 applyAccent((() => {
@@ -2327,7 +2334,8 @@ function normalizeServer(item) {
       : Date.now(),
     lastOpened: Number(item.lastOpened) > 0
       ? Number(item.lastOpened)
-      : null
+      : null,
+    openCount: Math.max(0, Math.floor(Number(item.openCount) || 0))
   };
 }
 
